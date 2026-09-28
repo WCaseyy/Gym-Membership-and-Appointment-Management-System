@@ -1,0 +1,38 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from './views/HomeView.vue'
+import LoginView from './views/LoginView.vue'
+import SessionsView from './views/SessionsView.vue'
+import BookingsView from './views/BookingsView.vue'
+import { auth, initializeAuth } from './auth'
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', component: HomeView, meta: { title: '原力健身 · 按你的节奏' } },
+    { path: '/login', component: LoginView, meta: { title: '登录 · 原力健身' } },
+    { path: '/classes', component: SessionsView, meta: { title: '探索课程 · 原力健身' } },
+    { path: '/bookings', component: BookingsView, meta: { title: '我的预约 · 原力健身' } },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
+  ],
+  scrollBehavior(to, from, saved) {
+    if (saved) return saved
+    if (to.hash) return { el: to.hash }
+    if (to.path !== from.path) return { top: 0 }
+  },
+})
+router.beforeEach(async (to) => {
+  try {
+    await initializeAuth()
+  } catch {
+    return to.path === '/' || to.path === '/login' ? true : '/login'
+  }
+  if (!auth.user && to.path !== '/login' && to.path !== '/') return '/login'
+  if (auth.user && to.path === '/login') return '/classes'
+})
+router.afterEach((to) => {
+  document.title = String(to.meta.title || '原力健身')
+})
+window.addEventListener('auth-expired', () => {
+  auth.user = null
+  if (!['/', '/login'].includes(router.currentRoute.value.path)) void router.push('/login')
+})

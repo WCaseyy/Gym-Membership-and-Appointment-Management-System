@@ -38,3 +38,38 @@ export interface Page<T> {
   previous: string | null
   results: T[]
 }
+export interface TrainerSession {
+  id: number
+  service_name: string
+  room_name: string
+  starts_at: string
+  ends_at: string
+  status: 'published' | 'cancelled'
+  reserved_count: number
+  recorded_count: number
+}
+export type AttendanceStatus = 'unrecorded' | 'attended' | 'absent'
+export interface RosterItem {
+  booking_id: number
+  member_id: number
+  member_name: string
+  is_valid: boolean
+  attendance_status: AttendanceStatus
+}
+export interface SessionRoster {
+  session_id: number
+  session_status: 'published' | 'cancelled'
+  starts_at: string
+  roster: RosterItem[]
+}
+export interface AttendanceRecord {
+  id: number
+  booking: number
+  status: 'attended' | 'absent'
+  member_name: string
+  service_name: string
+  operator: number
+  operated_at: string
+  corrected_by: number | null
+  corrected_at: string | null
+}

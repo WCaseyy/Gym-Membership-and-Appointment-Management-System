@@ -6,6 +6,7 @@ urlpatterns = [
     path("api/auth/", include("accounts.urls")),
     path("api/", include("scheduling.urls")),
     path("api/bookings/", include("bookings.urls")),
+    path("api/attendance/", include("attendance.urls")),
 ]
 admin.site.site_header = "原力健身 · 课程管理"
 admin.site.site_title = "原力健身管理后台"

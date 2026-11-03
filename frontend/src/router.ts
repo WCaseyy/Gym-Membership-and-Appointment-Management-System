@@ -3,6 +3,8 @@ import HomeView from './views/HomeView.vue'
 import LoginView from './views/LoginView.vue'
 import SessionsView from './views/SessionsView.vue'
 import BookingsView from './views/BookingsView.vue'
+import CoachSessionsView from './views/CoachSessionsView.vue'
+import CoachRosterView from './views/CoachRosterView.vue'
 import { auth, initializeAuth } from './auth'
 
 export const router = createRouter({
@@ -12,6 +14,8 @@ export const router = createRouter({
     { path: '/login', component: LoginView, meta: { title: '登录 · 原力健身' } },
     { path: '/classes', component: SessionsView, meta: { title: '探索课程 · 原力健身' } },
     { path: '/bookings', component: BookingsView, meta: { title: '我的预约 · 原力健身' } },
+    { path: '/coach/sessions', component: CoachSessionsView, meta: { title: '教练工作台 · 原力健身' } },
+    { path: '/coach/sessions/:id/roster', component: CoachRosterView, meta: { title: '预约名单 · 原力健身' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, from, saved) {
@@ -28,6 +32,10 @@ router.beforeEach(async (to) => {
   }
   if (!auth.user && to.path !== '/login' && to.path !== '/') return '/login'
   if (auth.user && to.path === '/login') return '/classes'
+  // 教练工作台仅教练与管理员可用（权限同时由后端校验）
+  if (to.path.startsWith('/coach') && !['trainer', 'admin'].includes(auth.user?.role ?? '')) {
+    return '/classes'
+  }
 })
 router.afterEach((to) => {
   document.title = String(to.meta.title || '原力健身')

@@ -13,6 +13,12 @@ const role = computed(
   () => ({ member: '会员', trainer: '教练', admin: '管理员' })[auth.user?.role ?? 'member'],
 )
 const publicPage = computed(() => route.path === '/' || route.path === '/login')
+const breadcrumb = computed(() => {
+  if (route.path === '/bookings') return '我的预约'
+  if (route.path === '/coach/sessions') return '教练工作台'
+  if (route.path.startsWith('/coach/sessions/')) return '预约名单'
+  return '探索课程'
+})
 async function logout() {
   try {
     await signOut()
@@ -47,6 +53,14 @@ async function logout() {
         <RouterLink v-if="auth.user?.role === 'member'" to="/bookings" class="nav-link">
           <AppIcon name="calendar" />
           我的预约
+        </RouterLink>
+        <RouterLink
+          v-if="auth.user?.role === 'trainer' || auth.user?.role === 'admin'"
+          to="/coach/sessions"
+          class="nav-link"
+        >
+          <AppIcon name="grid" />
+          教练工作台
         </RouterLink>
         <a
           v-if="auth.user?.is_staff"
@@ -85,7 +99,7 @@ async function logout() {
         <span>
           训练空间
           <span class="breadcrumb-divider">/</span>
-          <strong>{{ route.path === '/bookings' ? '我的预约' : '探索课程' }}</strong>
+          <strong>{{ breadcrumb }}</strong>
         </span>
         <RouterLink to="/" class="topbar-home">
           原力首页

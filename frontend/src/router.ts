@@ -27,6 +27,7 @@ router.beforeEach(async (to) => {
     return to.path === '/' || to.path === '/login' ? true : '/login'
   }
   if (!auth.user && to.path !== '/login' && to.path !== '/') return '/login'
+  if (to.path === '/bookings' && auth.user?.role !== 'member') return '/classes'
   if (auth.user && to.path === '/login') return '/classes'
 })
 router.afterEach((to) => {

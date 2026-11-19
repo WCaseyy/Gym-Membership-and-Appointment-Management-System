@@ -134,18 +134,19 @@ async function cancel(booking: Booking) {
             {{ booking.session.trainer_name }} · {{ booking.session.room_name }} · 至
             {{ timeText(booking.session.ends_at) }}
           </p>
-          <small>预约编号 #{{ booking.id }}</small>
+          <small>预约编号 #{{ booking.id }} <template v-if="booking.previous"> · 改自 #{{ booking.previous }}</template></small>
         </div>
         <div class="booking-state">
           <span class="status-pill" :class="{ cancelled: booking.status === 'cancelled' }">
             {{
               booking.status === 'cancelled'
-                ? '已取消'
+                ? ({ reschedule: '已改期', session: '场次取消', member: '已取消' }[booking.cancel_reason || 'member'])
                 : started(booking)
                   ? '已预约 · 已开课'
                   : '已预约'
             }}
           </span>
+          <RouterLink v-if="booking.status === 'confirmed' && !started(booking)" :to="{ path: '/classes', query: { fromBooking: booking.id } }">改期</RouterLink>
           <el-button
             v-if="booking.status === 'confirmed' && !started(booking)"
             :loading="pending === booking.id"

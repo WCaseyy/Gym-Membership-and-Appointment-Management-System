@@ -12,4 +12,4 @@ class BookingSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Booking
-        fields = ("id", "status", "created_at", "cancelled_at", "session")
+        fields = ("id", "status", "created_at", "cancelled_at", "cancel_reason", "previous", "session")

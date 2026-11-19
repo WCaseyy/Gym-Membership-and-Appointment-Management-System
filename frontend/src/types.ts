@@ -29,6 +29,8 @@ export interface Booking {
   id: number
   status: 'confirmed' | 'cancelled'
   created_at: string
+  previous: number | null
+  cancel_reason: '' | 'member' | 'session' | 'reschedule'
   cancelled_at: string | null
   session: Session
 }

@@ -31,3 +31,14 @@ JOIN accounts_user coach ON coach.id = s.trainer_id
 WHERE s.status = 'published' AND s.starts_at >= NOW()
 GROUP BY coach.id, coach.display_name
 ORDER BY planned_hours DESC;
+
+
+-- One row per successful move, including a later move of the replacement.
+SELECT old.id AS original_booking, new.id AS replacement_booking,
+       old.member_id, src.starts_at AS original_start, dst.starts_at AS new_start,
+       old.cancelled_at AS moved_at, new.status AS replacement_status
+FROM bookings_booking AS new
+JOIN bookings_booking AS old ON old.id = new.previous_id
+JOIN scheduling_session AS src ON src.id = old.session_id
+JOIN scheduling_session AS dst ON dst.id = new.session_id
+ORDER BY moved_at DESC, new.id DESC;

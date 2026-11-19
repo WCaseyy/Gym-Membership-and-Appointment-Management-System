@@ -44,7 +44,7 @@ async function logout() {
           探索课程
           <AppIcon name="diagonal" class="nav-arrow" :size="16" />
         </RouterLink>
-        <RouterLink to="/bookings" class="nav-link">
+        <RouterLink v-if="auth.user?.role === 'member'" to="/bookings" class="nav-link">
           <AppIcon name="calendar" />
           我的预约
         </RouterLink>

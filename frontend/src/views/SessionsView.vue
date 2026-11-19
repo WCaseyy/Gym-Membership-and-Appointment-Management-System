@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { api, errorMessage } from '../api'
@@ -13,6 +13,8 @@ const sessions = ref<Session[]>([])
 const count = ref(0)
 const page = ref(1)
 const route = useRoute()
+const router = useRouter()
+const source = computed(() => String(route.query.fromBooking || ''))
 const kind = ref(
   ['group', 'personal'].includes(String(route.query.kind)) ? String(route.query.kind) : '',
 )
@@ -73,16 +75,17 @@ async function book(session: Session) {
   try {
     await ElMessageBox.confirm(
       `${dateText(session.starts_at)} ${timeText(session.starts_at)} · ${session.trainer_name} · ${session.room_name}`,
-      `预约「${session.service.name}」`,
-      { confirmButtonText: '确认预约', cancelButtonText: '暂不预约' },
+      `${source.value ? '改期至' : '预约'}「${session.service.name}」`,
+      { confirmButtonText: source.value ? '确认改期' : '确认预约', cancelButtonText: '暂不预约' },
     )
   } catch {
     return
   }
   pending.value = session.id
   try {
-    await api('/bookings/', { method: 'POST', body: JSON.stringify({ session_id: session.id }) })
-    ElMessage.success('预约成功，可在「我的预约」中查看。')
+    await api(source.value ? `/bookings/${encodeURIComponent(source.value)}/reschedule/` : '/bookings/', { method: 'POST', body: JSON.stringify({ session_id: session.id }) })
+    ElMessage.success(source.value ? '改期成功。' : '预约成功，可在「我的预约」中查看。')
+    if (source.value) await router.push('/bookings')
   } catch (e) {
     ElMessage.error(errorMessage(e))
   } finally {
@@ -97,12 +100,12 @@ async function book(session: Session) {
     <div>
       <span class="eyebrow">LET’S MAKE A MOVE</span>
       <h1>
-        你好，{{ name }}
+        {{ source ? '选择改期场次' : '你好，' + name }}
         <span class="greeting-dot">.</span>
       </h1>
-      <p>今天，也留一点时间给自己。</p>
+      <p v-if="source">正在为预约 #{{ source }} 选择新场次。确认成功后将释放原名额。</p><p v-else>今天，也留一点时间给自己。</p>
     </div>
-    <RouterLink to="/bookings" class="button button-outline">
+    <RouterLink v-if="auth.user?.role === 'member'" to="/bookings" class="button button-outline">
       查看我的预约
       <AppIcon name="arrow" :size="17" />
     </RouterLink>
@@ -188,6 +191,7 @@ async function book(session: Session) {
         :key="session.id"
         :session="session"
         :busy="pending === session.id"
+        :rescheduling="Boolean(source)"
         :can-book="auth.user?.role === 'member'"
         @book="book"
       />

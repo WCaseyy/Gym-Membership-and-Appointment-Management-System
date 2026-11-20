@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { api, errorMessage } from '../api'
+import { auth } from '../auth'
 import { dateText, timeText } from '../format'
 import type { Booking, Page } from '../types'
 
+const isTrainer = computed(() => auth.user?.role === 'trainer')
 const bookings = ref<Booking[]>([])
 const count = ref(0)
 const page = ref(1)
@@ -18,8 +20,9 @@ async function load() {
   const current = ++generation
   loading.value = true
   error.value = ''
+  const endpoint = isTrainer.value ? '/bookings/coach/' : '/bookings/'
   try {
-    const result = await api<Page<Booking>>(`/bookings/?page=${page.value}&status=${status.value}`)
+    const result = await api<Page<Booking>>(`${endpoint}?page=${page.value}&status=${status.value}`)
     if (current === generation) {
       bookings.value = result.results
       count.value = result.count
@@ -63,14 +66,14 @@ async function cancel(booking: Booking) {
 <template>
   <section class="page-heading">
     <div>
-      <span class="eyebrow">YOUR TRAINING PLAN</span>
+      <span class="eyebrow">{{ isTrainer ? 'YOUR CLASS SCHEDULE' : 'YOUR TRAINING PLAN' }}</span>
       <h1>
         我的预约
         <span class="greeting-dot">.</span>
       </h1>
-      <p>每一次训练，都值得好好安排。</p>
+      <p>{{ isTrainer ? '看看今天，谁和你一起训练。' : '每一次训练，都值得好好安排。' }}</p>
     </div>
-    <RouterLink to="/classes" class="button button-dark">
+    <RouterLink v-if="!isTrainer" to="/classes" class="button button-dark">
       预约下一节课
       <AppIcon name="diagonal" :size="17" />
     </RouterLink>
@@ -78,8 +81,14 @@ async function cancel(booking: Booking) {
   <section class="booking-intro">
     <span class="intro-symbol"><AppIcon name="clock" :size="25" /></span>
     <div>
-      <strong>留好时间，轻松赴约。</strong>
-      <p>建议提前到场。如计划有变，可在开课前取消预约。</p>
+      <strong>{{ isTrainer ? '学员预约，一目了然。' : '留好时间，轻松赴约。' }}</strong>
+      <p>
+        {{
+          isTrainer
+            ? '这里是你所带课程的学员预约记录。'
+            : '建议提前到场。如计划有变，可在开课前取消预约。'
+        }}
+      </p>
     </div>
     <span class="intro-label">SEE YOU IN CLASS ↗</span>
   </section>
@@ -109,8 +118,13 @@ async function cancel(booking: Booking) {
       <el-button text @click="load">重新加载</el-button>
     </el-alert>
     <el-skeleton v-else-if="loading" :rows="6" animated />
-    <el-empty v-else-if="!bookings.length" description="暂无相关预约，去选一节喜欢的课吧。">
-      <RouterLink to="/classes"><el-button type="primary">探索课程</el-button></RouterLink>
+    <el-empty
+      v-else-if="!bookings.length"
+      :description="isTrainer ? '暂无学员预约你的课程。' : '暂无相关预约，去选一节喜欢的课吧。'"
+    >
+      <RouterLink v-if="!isTrainer" to="/classes">
+        <el-button type="primary">探索课程</el-button>
+      </RouterLink>
     </el-empty>
     <div v-else class="booking-list">
       <article
@@ -131,8 +145,14 @@ async function cancel(booking: Booking) {
             </span>
           </div>
           <p>
-            {{ booking.session.trainer_name }} · {{ booking.session.room_name }} · 至
-            {{ timeText(booking.session.ends_at) }}
+            <template v-if="isTrainer">
+              学员：{{ booking.member_name }} · {{ booking.session.room_name }} · 至
+              {{ timeText(booking.session.ends_at) }}
+            </template>
+            <template v-else>
+              {{ booking.session.trainer_name }} · {{ booking.session.room_name }} · 至
+              {{ timeText(booking.session.ends_at) }}
+            </template>
           </p>
           <small>预约编号 #{{ booking.id }}</small>
         </div>
@@ -143,11 +163,13 @@ async function cancel(booking: Booking) {
                 ? '已取消'
                 : started(booking)
                   ? '已预约 · 已开课'
-                  : '已预约'
+                  : isTrainer
+                    ? '学员已预约'
+                    : '已预约'
             }}
           </span>
           <el-button
-            v-if="booking.status === 'confirmed' && !started(booking)"
+            v-if="!isTrainer && booking.status === 'confirmed' && !started(booking)"
             :loading="pending === booking.id"
             @click="cancel(booking)"
           >

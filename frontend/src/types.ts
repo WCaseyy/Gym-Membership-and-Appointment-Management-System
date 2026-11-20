@@ -30,6 +30,7 @@ export interface Booking {
   status: 'confirmed' | 'cancelled'
   created_at: string
   cancelled_at: string | null
+  member_name: string
   session: Session
 }
 export interface Page<T> {

@@ -66,6 +66,43 @@ class BookingTests(TestCase):
         booking.refresh_from_db()
         self.assertEqual(booking.status, "confirmed")
 
+    def test_coach_sees_member_bookings_for_own_sessions(self):
+        book_session(member_id=self.member.pk, session_id=self.session.pk)
+        coach_client = APIClient()
+        coach_client.force_authenticate(self.trainer)
+        response = coach_client.get("/api/bookings/coach/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["count"], 1)
+        result = response.data["results"][0]
+        self.assertEqual(result["member_name"], "测试会员")
+        self.assertEqual(result["session"]["id"], self.session.pk)
+        self.assertEqual(result["status"], "confirmed")
+        self.assertEqual(coach_client.get("/api/bookings/coach/?status=cancelled").data["count"], 0)
+        self.assertEqual(coach_client.get("/api/bookings/coach/?status=confirmed").data["count"], 1)
+        # 会员不能访问教练接口
+        self.assertEqual(self.client.get("/api/bookings/coach/").status_code, 403)
+
+    def test_coach_cannot_see_other_trainers_bookings(self):
+        book_session(member_id=self.member.pk, session_id=self.session.pk)
+        other_trainer = User.objects.create_user(username="coach2", role="trainer")
+        other_room = Room.objects.create(name="别的场地", capacity=10)
+        other_session = Session.objects.create(
+            service=self.service, trainer=other_trainer, room=other_room,
+            starts_at=self.session.starts_at + timedelta(days=3),
+            ends_at=self.session.starts_at + timedelta(days=3, hours=1), capacity=5,
+        )
+        other_member = User.objects.create_user(username="bob", display_name="另一会员")
+        book_session(member_id=other_member.pk, session_id=other_session.pk)
+        coach_client = APIClient()
+        coach_client.force_authenticate(self.trainer)
+        response = coach_client.get("/api/bookings/coach/")
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["member_name"], "测试会员")
+        # 教练视角下自己的会员列表也看不到别人的预约
+        member_client = APIClient()
+        member_client.force_authenticate(other_member)
+        self.assertEqual(member_client.get("/api/bookings/").data["count"], 1)
+
     def test_client_cannot_choose_booking_owner(self):
         response = self.client.post("/api/bookings/", {"session_id": self.session.pk, "member_id": self.trainer.pk}, format="json")
         self.assertEqual(response.status_code, 201)

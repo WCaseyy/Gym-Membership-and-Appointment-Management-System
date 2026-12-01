@@ -32,6 +32,7 @@ export interface Booking {
   previous: number | null
   cancel_reason: '' | 'member' | 'session' | 'reschedule'
   cancelled_at: string | null
+  member_name: string
   session: Session
 }
 export interface Page<T> {

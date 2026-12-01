@@ -13,6 +13,8 @@ test-results/
 playwright-report/
 output/
 *.log
+!validation/member-f/**/*.log
+!validation/member-f/*.log
 .DS_Store
 .idea/
 .vscode/

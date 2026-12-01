@@ -1,0 +1,22 @@
+{
+  "mode": "scale",
+  "database": "gym_f_scale_10000",
+  "exit_code": 0,
+  "steps": [
+    {
+      "step": "scale-migrations",
+      "exit_code": 0,
+      "elapsed_s": 0.887
+    },
+    {
+      "step": "seed-10000",
+      "exit_code": 0,
+      "elapsed_s": 2.401
+    },
+    {
+      "step": "benchmark-10000",
+      "exit_code": 0,
+      "elapsed_s": 0.769
+    }
+  ]
+}

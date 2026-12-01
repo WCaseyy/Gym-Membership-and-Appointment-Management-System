@@ -1,0 +1,1 @@
+CommandError: Database is not empty. Use another dedicated database; no implicit reset.

@@ -1,0 +1,10 @@
+{
+  "same_seed": 5003,
+  "same_size": 1000,
+  "fingerprint_match": true,
+  "fingerprint": "5e67820f97989a9b882dc5f0e9c7e8e778a688e2710ad22083c372184b7ffe0d",
+  "databases": [
+    "gym_f_scale_1000",
+    "gym_f_repeat_1000"
+  ]
+}

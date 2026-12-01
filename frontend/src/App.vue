@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -48,6 +48,10 @@ async function logout() {
           <AppIcon name="calendar" />
           我的预约
         </RouterLink>
+        <RouterLink to="/reports" class="nav-link">
+          <AppIcon name="grid" />
+          统计报表
+        </RouterLink>
         <a
           v-if="auth.user?.is_staff"
           href="/admin/"
@@ -61,7 +65,7 @@ async function logout() {
         </a>
       </nav>
       <div class="sidebar-note">
-        <span class="note-asterisk" aria-hidden="true">✳</span>
+        <span class="note-asterisk" aria-hidden="true">✦</span>
         <strong>
           为自己，
           <br />
@@ -85,7 +89,15 @@ async function logout() {
         <span>
           训练空间
           <span class="breadcrumb-divider">/</span>
-          <strong>{{ route.path === '/bookings' ? '我的预约' : '探索课程' }}</strong>
+          <strong>
+            {{
+              route.path === '/bookings'
+                ? '我的预约'
+                : route.path === '/reports'
+                  ? '统计报表'
+                  : '探索课程'
+            }}
+          </strong>
         </span>
         <RouterLink to="/" class="topbar-home">
           原力首页

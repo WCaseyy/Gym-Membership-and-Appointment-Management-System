@@ -3,6 +3,7 @@ import HomeView from './views/HomeView.vue'
 import LoginView from './views/LoginView.vue'
 import SessionsView from './views/SessionsView.vue'
 import BookingsView from './views/BookingsView.vue'
+import ReportsView from './views/ReportsView.vue'
 import { auth, initializeAuth } from './auth'
 
 export const router = createRouter({
@@ -12,6 +13,7 @@ export const router = createRouter({
     { path: '/login', component: LoginView, meta: { title: '登录 · 原力健身' } },
     { path: '/classes', component: SessionsView, meta: { title: '探索课程 · 原力健身' } },
     { path: '/bookings', component: BookingsView, meta: { title: '我的预约 · 原力健身' } },
+    { path: '/reports', component: ReportsView, meta: { title: '统计报表 · 原力健身' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, from, saved) {
@@ -20,6 +22,7 @@ export const router = createRouter({
     if (to.path !== from.path) return { top: 0 }
   },
 })
+
 router.beforeEach(async (to) => {
   try {
     await initializeAuth()
@@ -29,9 +32,11 @@ router.beforeEach(async (to) => {
   if (!auth.user && to.path !== '/login' && to.path !== '/') return '/login'
   if (auth.user && to.path === '/login') return '/classes'
 })
+
 router.afterEach((to) => {
   document.title = String(to.meta.title || '原力健身')
 })
+
 window.addEventListener('auth-expired', () => {
   auth.user = null
   if (!['/', '/login'].includes(router.currentRoute.value.path)) void router.push('/login')

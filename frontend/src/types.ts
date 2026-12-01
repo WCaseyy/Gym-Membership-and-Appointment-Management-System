@@ -39,3 +39,34 @@ export interface Page<T> {
   previous: string | null
   results: T[]
 }
+
+export interface SessionReportItem {
+  session_id: number
+  starts_at: string | null
+  service_name: string | null
+  trainer_name: string | null
+  room_name: string | null
+  capacity: number
+  expected_count: number
+  cancelled_count: number
+  fill_rate: number | null
+  cancel_rate: number | null
+  status: string
+}
+
+export interface TrainerWorkloadItem {
+  trainer_id: number
+  trainer_name: string
+  session_count: number
+  planned_hours: number
+}
+
+export interface AttendanceReportItem {
+  session_id: number
+  starts_at: string | null
+  service_name: string | null
+  attended_count: number
+  absent_count: number
+  recorded_count: number
+  attendance_rate: number | null
+}

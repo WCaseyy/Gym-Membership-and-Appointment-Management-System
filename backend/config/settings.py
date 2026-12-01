@@ -16,7 +16,7 @@ CSRF_TRUSTED_ORIGINS = os.environ.get(
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "django.contrib.postgres", "rest_framework", "accounts", "scheduling", "bookings", "reports",
+    "django.contrib.postgres", "rest_framework", "accounts", "scheduling", "bookings", "attendance", "memberships", "reports",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",

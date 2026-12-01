@@ -50,6 +50,8 @@ class Session(models.Model):
     ends_at = models.DateTimeField("结束时间")
     capacity = models.PositiveIntegerField("预约容量")
     status = models.CharField("状态", max_length=12, choices=Status.choices, default=Status.PUBLISHED)
+    cancel_reason = models.CharField("取消原因", max_length=240, blank=True)
+    cancelled_at = models.DateTimeField("场次取消时间", blank=True, null=True)
 
     class Meta:
         ordering = ["starts_at", "id"]
@@ -62,11 +64,13 @@ class Session(models.Model):
             models.CheckConstraint(condition=Q(status__in=["published", "cancelled"]), name="valid_session_status"),
             ExclusionConstraint(
                 name="no_trainer_overlap",
+                violation_error_message="教练在该时段已有场次。",
                 expressions=[("trainer", RangeOperators.EQUAL), (Func("starts_at", "ends_at", Value("[)"), function="TSTZRANGE", output_field=DateTimeRangeField()), RangeOperators.OVERLAPS)],
                 condition=Q(status="published"),
             ),
             ExclusionConstraint(
                 name="no_room_overlap",
+                violation_error_message="场地在该时段已有场次。",
                 expressions=[("room", RangeOperators.EQUAL), (Func("starts_at", "ends_at", Value("[)"), function="TSTZRANGE", output_field=DateTimeRangeField()), RangeOperators.OVERLAPS)],
                 condition=Q(status="published"),
             ),
@@ -92,3 +96,52 @@ class Session(models.Model):
 
     def __str__(self):
         return f"{self.service.name} · {self.starts_at:%Y-%m-%d %H:%M}"
+
+
+class TrainerQualification(models.Model):
+    trainer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
+        limit_choices_to={"role": "trainer"}, verbose_name="教练",
+    )
+    service = models.ForeignKey(Service, on_delete=models.PROTECT, verbose_name="服务")
+    is_active = models.BooleanField("有效", default=True)
+
+    class Meta:
+        verbose_name = verbose_name_plural = "教练授课资格"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["trainer", "service"], name="unique_trainer_service_qualification",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.trainer} · {self.service}"
+
+
+class TrainerAvailability(models.Model):
+    trainer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
+        limit_choices_to={"role": "trainer"}, verbose_name="教练",
+    )
+    starts_at = models.DateTimeField("可用开始时间")
+    ends_at = models.DateTimeField("可用结束时间")
+    is_active = models.BooleanField("有效", default=True)
+
+    class Meta:
+        verbose_name = verbose_name_plural = "教练可用时间"
+        ordering = ["starts_at", "pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(ends_at__gt=F("starts_at")), name="availability_positive_duration",
+            ),
+            models.UniqueConstraint(
+                fields=["trainer", "starts_at", "ends_at"], name="unique_trainer_availability_window",
+            ),
+        ]
+
+    def clean(self):
+        if self.starts_at and self.ends_at and self.ends_at <= self.starts_at:
+            raise ValidationError({"ends_at": "结束时间必须晚于开始时间。"})
+
+    def __str__(self):
+        return f"{self.trainer} · {self.starts_at:%Y-%m-%d %H:%M}"

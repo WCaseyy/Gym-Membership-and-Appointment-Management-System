@@ -5,7 +5,7 @@ import { dateText, timeText } from '../format'
 import AppIcon from './AppIcon.vue'
 import CourseArt from './CourseArt.vue'
 
-const props = defineProps<{ session: Session; busy?: boolean; canBook: boolean }>()
+const props = defineProps<{ session: Session; busy?: boolean; canBook: boolean; rescheduling?: boolean }>()
 defineEmits<{ book: [session: Session] }>()
 const theme = computed(() =>
   props.session.service.kind === 'personal'
@@ -87,7 +87,7 @@ const filled = computed(() =>
                 ? '仅会员可约'
                 : !session.remaining
                   ? '已满员'
-                  : '预约课程'
+                  : rescheduling ? '改到此场' : '预约课程'
           }}
           <AppIcon
             v-if="!session.my_booking_id && session.remaining && canBook"

@@ -1,0 +1,13 @@
+Using existing test database for alias 'default'...
+......................................Forbidden (CSRF cookie not set.): /api/auth/login/
+Bad Request: /api/auth/login/
+Forbidden: /api/bookings/
+Forbidden: /api/auth/me/
+..
+----------------------------------------------------------------------
+Ran 40 tests in 6.343s
+
+OK
+Preserving test database for alias 'default'...
+Found 40 test(s).
+System check identified no issues (0 silenced).

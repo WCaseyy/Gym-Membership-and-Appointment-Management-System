@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h2>{{ original }}</h2>
+<p><a href="{% url 'admin:scheduling_session_change' original.pk %}">返回场次详情</a></p>
+{% if can_cancel %}
+<p>确认后将同步取消此场次的所有有效预约，并保留取消记录。</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row"><input type="submit" value="确认取消"></div>
+</form>
+{% else %}
+<p>该场次已开始或已取消。</p>
+{{ form.non_field_errors }}
+{% endif %}
+{% endblock %}

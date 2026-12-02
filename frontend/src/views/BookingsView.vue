@@ -63,26 +63,19 @@ async function cancel(booking: Booking) {
 <template>
   <section class="page-heading">
     <div>
-      <span class="eyebrow">YOUR TRAINING PLAN</span>
+      <span class="eyebrow">训练计划</span>
       <h1>
         我的预约
         <span class="greeting-dot">.</span>
       </h1>
-      <p>每一次训练，都值得好好安排。</p>
+      <p>开课前可以改期或取消。历史记录保留在这里。</p>
     </div>
     <RouterLink to="/classes" class="button button-dark">
       预约下一节课
       <AppIcon name="diagonal" :size="17" />
     </RouterLink>
   </section>
-  <section class="booking-intro">
-    <span class="intro-symbol"><AppIcon name="clock" :size="25" /></span>
-    <div>
-      <strong>留好时间，轻松赴约。</strong>
-      <p>建议提前到场。如计划有变，可在开课前取消预约。</p>
-    </div>
-    <span class="intro-label">SEE YOU IN CLASS ↗</span>
-  </section>
+
   <section class="booking-panel">
     <div class="section-top">
       <h2>
@@ -146,7 +139,7 @@ async function cancel(booking: Booking) {
                   : '已预约'
             }}
           </span>
-          <RouterLink v-if="booking.status === 'confirmed' && !started(booking)" :to="{ path: '/classes', query: { fromBooking: booking.id } }">改期</RouterLink>
+          <RouterLink v-if="booking.status === 'confirmed' && !started(booking)" class="reschedule-action" :to="{ path: '/classes', query: { fromBooking: booking.id } }">改期</RouterLink>
           <el-button
             v-if="booking.status === 'confirmed' && !started(booking)"
             :loading="pending === booking.id"

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { auth, signOut } from './auth'
 import { errorMessage } from './api'
@@ -14,6 +14,7 @@ const role = computed(
 )
 const publicPage = computed(() => route.path === '/' || route.path === '/login')
 const breadcrumb = computed(() => {
+  if (route.path === '/profile') return '个人设置'
   if (route.path === '/bookings') return '我的预约'
   if (route.path === '/coach/sessions') return '教练工作台'
   if (route.path.startsWith('/coach/sessions/')) return '预约名单'
@@ -74,21 +75,16 @@ async function logout() {
           <AppIcon name="diagonal" :size="16" />
         </a>
       </nav>
-      <div class="sidebar-note">
-        <span class="note-asterisk" aria-hidden="true">✳</span>
-        <strong>
-          为自己，
-          <br />
-          留一节课的时间。
-        </strong>
-        <span>YOUR TIME. YOUR PACE.</span>
-      </div>
       <div class="profile">
-        <div class="avatar">{{ name.slice(0, 1) }}</div>
+        <component :is="auth.user?.role === 'member' ? RouterLink : 'div'"
+          v-bind="auth.user?.role === 'member' ? { to: '/profile', title: '个人设置', 'aria-label': '个人设置' } : {}"
+          class="profile-identity">
+          <div class="avatar">{{ name.slice(0, 1) }}</div>
         <div class="profile-name">
           <strong>{{ name }}</strong>
           <small>{{ role }}</small>
         </div>
+        </component>
         <button class="logout" @click="logout" aria-label="退出登录" title="退出登录">
           <AppIcon name="logout" :size="18" />
         </button>

@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+
 import { api, errorMessage } from '../api'
 import { dateText, dayKey, timeText } from '../format'
 import type { Page, TrainerSession } from '../types'
 
-const router = useRouter()
+const page = ref(1)
+const count = ref(0)
 const today = dayKey(new Date())
-const date = ref(today)
+const date = ref('')
 const sessions = ref<TrainerSession[]>([])
 const loading = ref(true)
 const error = ref('')
@@ -19,16 +20,23 @@ async function load() {
   error.value = ''
   try {
     const result = await api<Page<TrainerSession>>(
-      `/attendance/?date=${encodeURIComponent(date.value)}`,
+      `/attendance/?page=${page.value}${date.value ? '&date=' + date.value : ''}`,
     )
-    if (current === generation) sessions.value = result.results
+    if (current === generation) {
+      sessions.value = result.results
+      count.value = result.count
+    }
   } catch (e) {
     if (current === generation) error.value = errorMessage(e)
   } finally {
     if (current === generation) loading.value = false
   }
 }
-watch(date, load)
+watch(page, load)
+watch(date, () => {
+  if (page.value === 1) void load()
+  else page.value = 1
+})
 onMounted(load)
 </script>
 
@@ -42,14 +50,19 @@ onMounted(load)
       </h1>
       <p>按日期查看你的课程，进入场次完成出勤登记。</p>
     </div>
+    </section>
+  <section class="schedule-tools" aria-label="日程筛选">
+    <h2>课程日程</h2>
+    <button :aria-pressed="!date" @click="date = ''">全部日期</button>
+    <button :aria-pressed="date === today" @click="date = today">今天</button>
     <input v-model="date" type="date" class="date-input" aria-label="选择日期" />
   </section>
 
   <div v-if="loading" class="coach-loading">加载中…</div>
   <div v-else-if="error" class="coach-banner coach-banner-error">{{ error }}</div>
-  <div v-else-if="sessions.length === 0" class="coach-loading">这一天暂无课程。</div>
+  <div v-else-if="sessions.length === 0" class="coach-loading">当前日期暂无课程，可切换至全部日期。</div>
 
-  <section v-for="s in sessions" :key="s.id" class="coach-card">
+  <section v-for="s in (loading || error ? [] : sessions)" :key="s.id" class="coach-card">
     <div class="coach-card-main">
       <div class="coach-card-title">
         <strong>{{ s.service_name }}</strong>
@@ -72,6 +85,7 @@ onMounted(load)
       </RouterLink>
     </div>
   </section>
+  <el-pagination v-if="!loading && !error && count > 24" v-model:current-page="page" :page-size="24" :total="count" layout="prev, pager, next" class="pagination" />
 </template>
 
 <style scoped>

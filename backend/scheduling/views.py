@@ -1,8 +1,12 @@
 from datetime import datetime, time, timedelta
+from django.db.models import Count
+from django.db.models.functions import TruncDate
 from django.utils import timezone
 from rest_framework import serializers
 from rest_framework.generics import ListAPIView
-from .models import Service
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from .models import Service, Session
 from .selectors import session_catalog
 from .serializers import ServiceSerializer, SessionSerializer
 
@@ -31,3 +35,22 @@ class SessionListView(ListAPIView):
 class ServiceListView(ListAPIView):
     serializer_class = ServiceSerializer
     queryset = Service.objects.order_by("id")
+
+class CalendarFilters(serializers.Serializer):
+    month = serializers.DateField()
+    kind = serializers.ChoiceField(choices=Service.Kind.choices, required=False)
+
+
+class SessionCalendarView(APIView):
+    def get(self, request):
+        filters = CalendarFilters(data=request.query_params)
+        filters.is_valid(raise_exception=True)
+        values = filters.validated_data
+        start = timezone.make_aware(datetime.combine(values["month"].replace(day=1), time.min))
+        end = (start + timedelta(days=32)).replace(day=1)
+        sessions = Session.objects.filter(status=Session.Status.PUBLISHED, starts_at__gt=timezone.now(),
+                                          starts_at__gte=start, starts_at__lt=end)
+        if "kind" in values:
+            sessions = sessions.filter(service__kind=values["kind"])
+        days = sessions.annotate(day=TruncDate("starts_at")).values("day").annotate(total=Count("id"))
+        return Response({day["day"].isoformat(): day["total"] for day in days.order_by("day")})

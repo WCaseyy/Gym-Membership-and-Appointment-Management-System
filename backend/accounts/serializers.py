@@ -5,7 +5,13 @@ from .models import User
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("id", "username", "display_name", "role", "is_staff")
+        fields = ("id", "username", "display_name", "email", "role", "is_staff")
+
+
+class ProfileInputSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ("display_name", "email")
 
 
 class LoginSerializer(serializers.Serializer):

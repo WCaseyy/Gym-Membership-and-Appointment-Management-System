@@ -2,6 +2,7 @@ export interface User {
   id: number
   username: string
   display_name: string
+  email: string
   role: 'member' | 'trainer' | 'admin'
   is_staff: boolean
 }

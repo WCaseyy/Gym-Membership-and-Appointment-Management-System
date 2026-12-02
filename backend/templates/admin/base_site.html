@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }} · 原力健身管理后台{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">原力健身 · 管理后台</a></div>{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+:root, html[data-theme="light"], html[data-theme="dark"] {
+  --header-bg: #173d31; --header-color: #e6f1d9; --header-branding-color: #d3ef8a;
+  --primary: #2f634d; --secondary: #25513f; --breadcrumbs-bg: #2f634d;
+  --button-bg: #2f634d; --default-button-bg: #173d31;
+}
+#header { padding-block: 16px; }
+.module { border-radius: 8px; overflow: hidden; }
+</style>
+{% endblock %}

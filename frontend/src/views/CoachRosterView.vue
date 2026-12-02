@@ -102,7 +102,8 @@ onMounted(load)
   <div v-if="loading" class="roster-loading">加载中…</div>
   <div v-else-if="error" class="roster-banner roster-banner-error">{{ error }}</div>
   <div v-else class="roster-card">
-    <table>
+    <div v-if="!data?.roster.length" class="coach-loading">这节课还没有预约记录。</div>
+    <div v-else class="roster-scroll"><table>
       <thead>
         <tr>
           <th>会员</th>
@@ -163,8 +164,8 @@ onMounted(load)
           </td>
         </tr>
       </tbody>
-    </table>
-    <div class="roster-footnote">
+    </table></div>
+    <div v-if="data?.roster.length" class="roster-footnote">
       未登记不会自动算缺席；已取消的预约不能登记。重复提交只会保留一条记录。
     </div>
   </div>

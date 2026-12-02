@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 from config.exceptions import BusinessError
-from .serializers import LoginSerializer, UserSerializer
+from .serializers import LoginSerializer, ProfileInputSerializer, UserSerializer
 
 
 class CsrfView(APIView):
@@ -36,6 +36,18 @@ class LoginView(APIView):
 class MeView(APIView):
     def get(self, request):
         return Response(UserSerializer(request.user).data)
+
+
+    def patch(self, request):
+        user = request.user
+        if user.role != user.Role.MEMBER:
+            raise BusinessError("member_required", "仅会员可以修改个人资料。", 403)
+        serializer = ProfileInputSerializer(user, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        for field, value in serializer.validated_data.items():
+            setattr(user, field, value)
+        user.save(update_fields=serializer.validated_data.keys())
+        return Response(UserSerializer(user).data)
 
 
 class LogoutView(APIView):

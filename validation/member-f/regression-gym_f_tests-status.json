@@ -1,0 +1,17 @@
+{
+  "mode": "regression",
+  "database": "gym_f_tests",
+  "exit_code": 0,
+  "steps": [
+    {
+      "step": "regression-migrations",
+      "exit_code": 0,
+      "elapsed_s": 0.479
+    },
+    {
+      "step": "module-regression",
+      "exit_code": 0,
+      "elapsed_s": 11.812
+    }
+  ]
+}

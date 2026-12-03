@@ -1,4 +1,4 @@
 from django.urls import path
-from .views import BookingCancelView, BookingListView, CoachBookingListView
+from .views import BookingCancelView, BookingListView, BookingRescheduleView
 
-urlpatterns = [path("", BookingListView.as_view()), path("coach/", CoachBookingListView.as_view()), path("<int:pk>/cancel/", BookingCancelView.as_view())]
+urlpatterns = [path("<int:pk>/reschedule/", BookingRescheduleView.as_view()), path("", BookingListView.as_view()), path("<int:pk>/cancel/", BookingCancelView.as_view())]

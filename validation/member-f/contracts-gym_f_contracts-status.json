@@ -1,0 +1,17 @@
+{
+  "mode": "contracts",
+  "database": "gym_f_contracts",
+  "exit_code": 1,
+  "steps": [
+    {
+      "step": "contracts-migrations",
+      "exit_code": 0,
+      "elapsed_s": 0.829
+    },
+    {
+      "step": "upstream-contracts",
+      "exit_code": 1,
+      "elapsed_s": 6.551
+    }
+  ]
+}

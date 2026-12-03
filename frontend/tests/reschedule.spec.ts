@@ -1,0 +1,23 @@
+import { expect, test } from '@playwright/test'
+
+test('member moves a booking and can trace the original in history', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByLabel('用户名', { exact: true }).fill('member2')
+  await page.getByLabel('密码', { exact: true }).fill('GymDemo123!')
+  await page.getByRole('button', { name: '登录', exact: true }).click()
+  await page.getByRole('button', { name: '预约课程', exact: true }).first().click()
+  const create = page.waitForResponse(r => r.url().endsWith('/api/bookings/') && r.request().method() === 'POST')
+  await page.getByRole('button', { name: '确认预约' }).click()
+  const original = await (await create).json()
+  await page.getByRole('link', { name: '查看我的预约' }).click()
+  const row = page.locator(`[data-booking-id="${original.id}"]`)
+  await row.getByRole('link', { name: '改期' }).click()
+  await page.getByRole('button', { name: '改到此场' }).first().click()
+  await page.getByRole('button', { name: '确认改期' }).click()
+  await expect(row.getByText('已改期', { exact: true })).toBeVisible()
+  const updated = page.locator('.booking-row').filter({ hasText: `改自 #${original.id}` })
+  await expect(updated).toBeVisible()
+  await updated.getByRole('button', { name: '取消预约' }).click()
+  await page.getByRole('button', { name: '确认取消' }).click()
+  await expect(updated.getByText('已取消', { exact: true })).toBeVisible()
+})

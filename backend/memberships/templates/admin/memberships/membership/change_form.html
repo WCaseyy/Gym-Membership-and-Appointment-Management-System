@@ -1,0 +1,12 @@
+{% extends "admin/change_form.html" %}
+{% block after_field_sets %}
+{{ block.super }}
+{% if original and original.status == 'active' %}
+<fieldset class="module aligned">
+  <h2>撤销资格</h2>
+  <p>撤销后不能用于新增预约或改期，已有预约保留，仍可按规则取消。</p>
+  {{ revoke_form.as_p }}
+  <input type="submit" name="_revoke" value="撤销资格">
+</fieldset>
+{% endif %}
+{% endblock %}

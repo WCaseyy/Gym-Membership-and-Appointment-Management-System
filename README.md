@@ -1,149 +1,80 @@
-# Gym Membership and Appointment Management System
+# 原力健身 · 会员与预约管理系统
 
-数据库课程项目，Track 1：Database Application Development。
+数据库课程项目 Track 1。会员按套餐权益预约或改期，教练按场次登记出勤，管理员管理排课并核对预约、课时、出勤与场地使用率。界面为 Vue 3 / TypeScript，后端为 Django / Django REST Framework，数据库为 PostgreSQL。
 
-## 项目状态
+## 从空库启动
 
-技术方案已于 2026-09-28 确定。当前 **v0.1 已可运行**：登录、课程筛选、预约、个人预约记录、取消预约、基础管理后台。界面名称“原力健身”可由小组修改。
-
-前端已完成视觉更新：独立公开首页、自动循环的轻量动效、登录页、训练空间、课程插画卡片和预约记录。详见 [前端设计与参考来源](docs/frontend-design.md)。
-
-- 团队：六人。
-- 周期：七周；具体截止日期尚未记录。
-- 开发方式：允许使用 AI Coding，成员负责理解、审查和验证各自交付内容。
-
-## 已确定技术方案
-
-| 层次 | 选型 |
-| --- | --- |
-| 前端 | Vue 3 + TypeScript + Vite |
-| UI 组件 | Element Plus |
-| 页面路由 | Vue Router |
-| 后端 | Django + Django REST Framework |
-| 数据访问与迁移 | Django ORM + Django Migrations |
-| 数据库 | PostgreSQL |
-| 基础管理后台 | Django Admin |
-
-依赖已锁定于 `backend/requirements.txt` 和 `frontend/package-lock.json`。本机验证环境：Python 3.14.4、Node.js 24.20.0、PostgreSQL 17.11。建议组员使用 Python 3.13/3.14、Node.js 24、PostgreSQL 17。
-
-## 文档
-
-- [项目功能与六人分工完整方案](docs/项目功能与六人分工方案.md)：已完成内容、未来功能、逐人任务与验收。
-- [技术决策与开发约定](docs/project-agreement.md)
-- [每周进度表](docs/weekly-progress.md)：按功能独立负责，由组长每周汇总一次。
-- [七周计划与第一周任务](docs/development-plan.md)
-- [第一版设计与数据库解释](docs/architecture-v1.md)
-- [API 接口约定](docs/api.md)
-- [小组接手指南](docs/team-guide.md)
-- [本地环境与常见问题](docs/local-development.md)
-- [实际验收结果](docs/validation.md)
-
-## 代码目录
-
-```text
-frontend/       Vue 界面
-backend/        Django API、业务服务、迁移和测试
-scripts/        数据生成和实验脚本
-sql/            示例查询、索引实验和执行计划
-docs/           需求、模型、接口、实验及报告材料
-```
-
-后端按 `accounts`（账户）、`scheduling`（排课）、`bookings`（预约）分模块。前端页面位于 `frontend/src/views`，统一请求位于 `api.ts`，数据类型位于 `types.ts`。
-
-## 本机体验
-
-开发服务器运行时访问 **http://127.0.0.1:5173**；后台为 **http://127.0.0.1:5173/admin/**。
-
-首页无需登录；登录入口为 `/login`，登录后课程页为 `/classes`，预约记录为 `/bookings`。
-
-| 账户 | 密码 | 用途 |
-| --- | --- | --- |
-| `member` | `GymDemo123!` | 会员预约、取消 |
-| `member2` | `GymDemo123!` | 第二位会员，持有一条满员私教预约 |
-| `trainer` | `GymDemo123!` | 教练角色，目前可浏览，工作台待开发 |
-| `admin` | `GymDemo123!` | 管理后台 |
-
-这些账户和课程为虚构演示数据，由 seed_demo 创建。当前只检查账户启用与会员角色，**尚未实现套餐有效期、权益、改期、签到或统计页面**。
-
-## 从新电脑启动
-
-仓库：[WCaseyy/Gym-Membership-and-Appointment-Management-System](https://github.com/WCaseyy/Gym-Membership-and-Appointment-Management-System)。当前为私有仓库，组长需先在仓库 **Settings → Collaborators** 邀请组员；组员接受邀请后即可克隆或通过 **Code → Download ZIP** 下载。
-
-建议开发成员使用 Git 克隆，便于后续提交自己的功能：
-
-```powershell
-git clone https://github.com/WCaseyy/Gym-Membership-and-Appointment-Management-System.git
-cd Gym-Membership-and-Appointment-Management-System
-```
-
-准备 Python、Node.js，以及 PostgreSQL 或 Docker。以下 PowerShell 命令从项目根目录执行：
+建议使用 Python 3.13 或 3.14、Node.js 24 和 PostgreSQL 17。以下 PowerShell 命令从解压后的项目根目录执行。使用 Docker 时需先启动 Docker 引擎。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
-Copy-Item backend/.env.example backend/.env
-docker compose up -d db
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+docker compose up -d --wait db
 .\.venv\Scripts\python.exe backend/manage.py migrate
 .\.venv\Scripts\python.exe backend/manage.py seed_demo
-```
-
-已有 `.env` 时不要覆盖。没有 Docker 的成员可使用已安装的 PostgreSQL，并调整 `backend/.env`，详见环境文档。数据库端口默认 55432。
-
-终端一：
-
-```powershell
+npm.cmd --prefix frontend ci
 .\.venv\Scripts\python.exe backend/manage.py runserver 127.0.0.1:8000
 ```
 
-终端二：
+保持后端终端运行，在项目根目录打开第二个终端：
 
 ```powershell
-cd frontend
-npm ci
-npm run dev
+npm.cmd --prefix frontend run dev
 ```
 
-浏览器访问 http://127.0.0.1:5173 。不要在 localhost 和 127.0.0.1 之间混用登录。macOS/Linux 将 Python 路径换成 `.venv/bin/python`，复制配置使用 `cp`。
+打开 [本机首页](http://127.0.0.1:5173/)。已有本机 PostgreSQL 时，可配置 `backend/.env` 并跳过 Docker 命令。Compose 默认使用本机 55432 端口，迁移需要数据库用户有权安装 `btree_gist`。macOS/Linux 使用 `.venv/bin/python` 和 `npm`。更多环境设置见[本地开发说明](docs/local-development.md)。
 
-本机依赖、数据库和示例数据已准备好，也可以后台启动：
+## 账号与演示路线
+
+首次初始化时，下列本地演示账户的密码为 `GymDemo123!`。不同角色可使用独立浏览器会话，或退出后切换。所有日期按北京时间显示。
+
+| 登录账号 | 工作入口 | 可演示的操作 |
+| --- | --- | --- |
+| member / member2 | [会员课程](http://127.0.0.1:5173/classes) | 查看套餐资格、选择有名额的场次、预约、改期、取消和查看历史 |
+| trainer | [教练工作台](http://127.0.0.1:5173/coach/sessions) | 查看本人日程、预约名单、登记和更正出勤 |
+| admin | [运营报表](http://127.0.0.1:5173/reports) · [管理后台](http://127.0.0.1:5173/admin/) | 筛选报表，管理场地、排课及会员资格，查询出勤记录 |
+
+### 管理后台工作台
+
+首页按当前账号权限显示三项可点击的清单：北京日期当天已发布的场次、这些场次的有效预约，以及当前生效且将在未来 7 天内到期的会员资格。资格按记录计数。同一会员持有多份资格时分别列出。排课人员可从场次列表查看已预约人数与容量，有预约查看权限时可直接进入该场次的有效预约清单。后台也提供新增场次和开通会员资格的快捷入口。
+
+### 现场演示出勤联动
+
+1. 用 `admin` 打开运营报表，选择初始化命令打印的日期，点击「查询」和「出勤统计」。找到场地为「出勤演示室」的「舒展瑜伽」。首次建样时，已签到、缺勤、未登记各 1 人；出勤率按已登记人数计算，为 50%。
+2. 用 `trainer` 在教练工作台选择同一天，进入该场次名单。为「演示会员·小陈」点击「出勤」。
+3. 回到管理员报表，点击「查询」。同一行变为 2 人已签到、1 人缺勤、0 人未登记，出勤率为 66.7%。Django 后台的出勤表提供只读查询；需要更正时从工作台操作，更正人与时间随记录保存。
+
+`seed_demo` 创建未来七天的课程，并创建一节已结束的历史演示课。同一天重复运行会保留已登记结果和已有账号密码。通常可在「今天」找到该场次；午夜第一分钟可能使用前一天，请以命令输出日期为准。已有数据库若已停用教学资格、存在时段冲突或演示会员权益过期，命令会说明跳过原因。
+
+## 代码与数据库设计
+
+| 目录 | 内容 |
+| --- | --- |
+| backend/ | accounts 账户、memberships 资格、scheduling 排课、bookings 预约、attendance 出勤、reports 报表及各模块迁移 |
+| frontend/ | 会员、教练、管理员页面及 Chrome 端到端测试 |
+| sql/ | 资格判断、报表核对和索引实验 SQL |
+| scripts/ 和 validation/ | 本地启停、实验运行脚本、原始日志及执行计划 |
+| docs/ | [接口与指标](docs/api.md)、[成员分工](docs/项目功能与六人分工方案.md)、[历史版本说明](docs/历史版本说明.md) |
+
+预约和改期结合事务、行锁与数据库约束保护名额和档期。课程和出勤明细默认每页 20 条；课程指标按完整筛选区间汇总。场地使用率的分母取自场地每日营业时间，未配置时显示「—」。可用[统计 SQL](sql/reporting-queries.sql)核对结果。
+
+## 运行验证
+
+从项目根目录运行。数据库用户需有创建独立测试库的权限。Chrome 端到端测试还需要本机已安装 Chrome、开发服务已启动且已导入演示数据。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-db.ps1 start
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-dev.ps1
-```
-
-第一行仅用于本机便携 PostgreSQL，Docker 用户不需要。日志保存在 `.local/`。停止应用用 `scripts/stop-dev.ps1`；停止便携数据库用 `scripts/local-db.ps1 stop`。脚本启动后端关闭自动重载，改动后需重启；日常开发建议使用两个终端。
-
-## 测试与构建
-
-```powershell
-.\.venv\Scripts\python.exe backend/manage.py test bookings.tests --noinput
+.\.venv\Scripts\python.exe backend/manage.py check
 .\.venv\Scripts\python.exe backend/manage.py makemigrations --check --dry-run
-cd frontend
-npm run build
-npm run test:e2e
+.\.venv\Scripts\python.exe backend/manage.py test bookings.tests memberships.tests attendance.tests scheduling.tests evaluation.tests evaluation.contracts reports.tests --noinput
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run test:e2e
 ```
 
-后端测试使用独立 `test_gym` 数据库并在结束后删除它，开发用户需要创建测试库和安装 btree_gist 扩展的权限。演示 Compose／便携环境已满足。
+本版在 PostgreSQL 上通过 98 项后端测试、10 项 Chrome 端到端测试及前端生产构建。如果本机使用网络代理，请将 localhost 和 127.0.0.1 加入免代理列表。
 
-E2E 要求安装 Chrome、启动前后端、执行 seed_demo，且 member 演示密码未修改。它调用真实 API，创建并取消预约，保留历史。推送代码后，GitHub Actions 自动运行后端测试和前端构建，结果见仓库的 Actions 页面；浏览器 E2E 目前在本地运行。
+实验设置、数据生成、并发场景和查询耗时见 [F 的实验章节](docs/member-f-report.md)及[复现步骤](docs/member-f-reproduction.md)。各分支原始记录保留当时的版本和测试结果。
 
-第一次阅读建议：设计文档 → 接口文档 → `backend/bookings/services.py` → `frontend/src/views/SessionsView.vue`。
+## 课程交付
 
-## 参考项目
-
-- Gymie：https://github.com/lubusIN/gymie —— 会员与健身房管理概念。
-- Cal.diy：https://github.com/calcom/cal.diy —— 预约交互流程。
-- Easy!Appointments：https://github.com/alextselegidis/easyappointments —— 服务与提供者组织方式。
-
-参考业务概念，在统一技术栈中自行实现。实际引用的代码或素材须记录来源、版本与许可证，并在报告中注明。
-
-本版业务代码与界面自行编写，未复制三个参考仓库的代码；框架和组件依赖遵守各自许可证。本版为本地课程开发环境，生产部署需要独立密钥、HTTPS、正式应用服务器、备份等配置。
-
-## 最终交付
-
-- 可访问的在线代码仓库，包含运行说明、数据库迁移、数据生成和测试脚本。
-- 5–8 分钟演示视频及可访问链接。
-- 按课程要求命名的 `XXXX-report.pdf`，包含小组信息、真实贡献、设计、实验、参考资料及交付链接。
-
-在线仓库：https://github.com/WCaseyy/Gym-Membership-and-Appointment-Management-System 。演示视频尚未录制或上传。
+[源码仓库](https://github.com/WCaseyy/Gym-Membership-and-Appointment-Management-System)。提交前需确认教师可访问最终提交。最终报告 `XXXX-report.pdf` 和 5–8 分钟演示视频的可访问链接仍待小组补入。

@@ -1,0 +1,32 @@
+{
+  "mode": "smoke",
+  "database": "gym_f_smoke",
+  "exit_code": 0,
+  "steps": [
+    {
+      "step": "smoke-migrations",
+      "exit_code": 0,
+      "elapsed_s": 0.873
+    },
+    {
+      "step": "system-check",
+      "exit_code": 0,
+      "elapsed_s": 0.437
+    },
+    {
+      "step": "migration-consistency",
+      "exit_code": 0,
+      "elapsed_s": 0.512
+    },
+    {
+      "step": "seed-demo-first",
+      "exit_code": 0,
+      "elapsed_s": 1.557
+    },
+    {
+      "step": "seed-demo-second",
+      "exit_code": 0,
+      "elapsed_s": 0.477
+    }
+  ]
+}

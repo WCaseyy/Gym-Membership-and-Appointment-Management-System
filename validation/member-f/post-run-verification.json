@@ -1,0 +1,32 @@
+[
+  {
+    "database": "gym_f_scale_1000",
+    "counts": {
+      "bookings_booking": 1000,
+      "scheduling_session": 106,
+      "memberships_membership": 100,
+      "attendance_attendance": 703
+    },
+    "candidate_indexes_remaining": []
+  },
+  {
+    "database": "gym_f_scale_10000",
+    "counts": {
+      "bookings_booking": 10000,
+      "scheduling_session": 1053,
+      "memberships_membership": 500,
+      "attendance_attendance": 7190
+    },
+    "candidate_indexes_remaining": []
+  },
+  {
+    "database": "gym_f_scale_100000",
+    "counts": {
+      "bookings_booking": 100000,
+      "scheduling_session": 10527,
+      "memberships_membership": 5000,
+      "attendance_attendance": 71693
+    },
+    "candidate_indexes_remaining": []
+  }
+]

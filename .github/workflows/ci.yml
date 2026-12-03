@@ -24,7 +24,7 @@ jobs:
       - run: pip install -r backend/requirements.txt
       - run: python backend/manage.py check
       - run: python backend/manage.py makemigrations --check --dry-run
-      - run: python backend/manage.py test bookings.tests --noinput
+      - run: python backend/manage.py test bookings.tests memberships.tests reports.tests evaluation.contracts --noinput
   frontend:
     runs-on: ubuntu-latest
     defaults:

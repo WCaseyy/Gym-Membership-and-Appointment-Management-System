@@ -1,0 +1,121 @@
+Creating test database for alias 'default' ('test_gym_f_tests')...
+
+Found 73 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, postgres, reports, rest_framework, staticfiles
+  Apply all migrations: accounts, admin, attendance, auth, bookings, contenttypes, memberships, scheduling, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying scheduling.0001_initial... OK
+  Applying bookings.0001_initial... OK
+  Applying attendance.0001_initial... OK
+  Applying bookings.0002_booking_cancel_reason_booking_previous... OK
+  Applying memberships.0001_initial... OK
+  Applying scheduling.0002_coach_scheduling... OK
+  Applying scheduling.0003_overlap_validation_messages... OK
+  Applying sessions.0001_initial...test_login_csrf_logout_and_bad_credentials (bookings.tests.test_booking.AuthAndSeedTests.test_login_csrf_logout_and_bad_credentials) ... Forbidden (CSRF cookie not set.): /api/auth/login/
+Bad Request: /api/auth/login/
+Forbidden: /api/bookings/
+Forbidden: /api/auth/me/
+ok
+test_seed_is_repeatable_without_resetting_passwords_or_bookings (bookings.tests.test_booking.AuthAndSeedTests.test_seed_is_repeatable_without_resetting_passwords_or_bookings) ... ok
+test_adjacent_sessions_allowed_and_capacity_rules (bookings.tests.test_booking.BookingTests.test_adjacent_sessions_allowed_and_capacity_rules) ... ok
+test_admin_cannot_bypass_booking_rules (bookings.tests.test_booking.BookingTests.test_admin_cannot_bypass_booking_rules) ... ok
+test_anonymous_cannot_read_or_book (bookings.tests.test_booking.BookingTests.test_anonymous_cannot_read_or_book) ... ok
+test_cancelled_session_cannot_be_booked (bookings.tests.test_booking.BookingTests.test_cancelled_session_cannot_be_booked) ... ok
+test_client_cannot_choose_booking_owner (bookings.tests.test_booking.BookingTests.test_client_cannot_choose_booking_owner) ... ok
+test_create_repeat_cancel_and_rebook_preserves_history (bookings.tests.test_booking.BookingTests.test_create_repeat_cancel_and_rebook_preserves_history) ... ok
+test_database_rejects_duplicate_active_booking (bookings.tests.test_booking.BookingTests.test_database_rejects_duplicate_active_booking) ... ok
+test_database_rejects_trainer_and_room_overlap (bookings.tests.test_booking.BookingTests.test_database_rejects_trainer_and_room_overlap) ... ok
+test_date_kind_and_booking_filters (bookings.tests.test_booking.BookingTests.test_date_kind_and_booking_filters) ... ok
+test_full_session_and_released_seat (bookings.tests.test_booking.BookingTests.test_full_session_and_released_seat) ... ok
+test_invalid_requests_have_structured_errors (bookings.tests.test_booking.BookingTests.test_invalid_requests_have_structured_errors) ... ok
+test_member_time_conflict (bookings.tests.test_booking.BookingTests.test_member_time_conflict) ... ok
+test_other_members_cannot_see_or_cancel (bookings.tests.test_booking.BookingTests.test_other_members_cannot_see_or_cancel) ... ok
+test_started_session_rejects_booking_and_cancellation (bookings.tests.test_booking.BookingTests.test_started_session_rejects_booking_and_cancellation) ... ok
+test_trainer_and_inactive_member_rejected (bookings.tests.test_booking.BookingTests.test_trainer_and_inactive_member_rejected) ... ok
+test_booking_policy_rejection_rolls_back (bookings.tests.test_reschedule.RescheduleTests.test_booking_policy_rejection_rolls_back) ... ok
+test_conflict_rolls_back (bookings.tests.test_reschedule.RescheduleTests.test_conflict_rolls_back) ... ok
+test_full_rolls_back (bookings.tests.test_reschedule.RescheduleTests.test_full_rolls_back) ... ok
+test_move_and_retry (bookings.tests.test_reschedule.RescheduleTests.test_move_and_retry) ... ok
+test_owner_required (bookings.tests.test_reschedule.RescheduleTests.test_owner_required) ... ok
+test_admin_can_issue_renew_revoke_but_trainer_cannot (memberships.tests.test_memberships.MembershipTests.test_admin_can_issue_renew_revoke_but_trainer_cannot) ... ok
+test_api_anonymous_trainer_and_detail_permissions (memberships.tests.test_memberships.MembershipTests.test_api_anonymous_trainer_and_detail_permissions) ... ok
+test_api_effective_states (memberships.tests.test_memberships.MembershipTests.test_api_effective_states) ... ok
+test_api_only_returns_owner_even_with_query_parameter (memberships.tests.test_memberships.MembershipTests.test_api_only_returns_owner_even_with_query_parameter) ... ok
+test_current_card_does_not_cover_later_class (memberships.tests.test_memberships.MembershipTests.test_current_card_does_not_cover_later_class) ... ok
+test_database_constraints_and_history_editing (memberships.tests.test_memberships.MembershipTests.test_database_constraints_and_history_editing) ... ok
+test_disabled_plan_blocks_issuance_not_existing_rights (memberships.tests.test_memberships.MembershipTests.test_disabled_plan_blocks_issuance_not_existing_rights) ... ok
+test_equivalent_utc_time_is_accepted (memberships.tests.test_memberships.MembershipTests.test_equivalent_utc_time_is_accepted) ... ok
+test_exact_start_and_exact_expiry_cover_whole_class (memberships.tests.test_memberships.MembershipTests.test_exact_start_and_exact_expiry_cover_whole_class) ... ok
+test_expiration_does_not_prevent_cancellation (memberships.tests.test_memberships.MembershipTests.test_expiration_does_not_prevent_cancellation) ... ok
+test_expired_and_not_yet_started_intervals_rejected (memberships.tests.test_memberships.MembershipTests.test_expired_and_not_yet_started_intervals_rejected) ... ok
+test_expired_renewal_starts_now_and_revoked_renewal_rejected (memberships.tests.test_memberships.MembershipTests.test_expired_renewal_starts_now_and_revoked_renewal_rejected) ... ok
+test_future_qualification_allowed_for_future_class (memberships.tests.test_memberships.MembershipTests.test_future_qualification_allowed_for_future_class) ... ok
+test_invalid_time_and_non_member_rejected (memberships.tests.test_memberships.MembershipTests.test_invalid_time_and_non_member_rejected) ... ok
+test_issued_plan_and_service_changes_blocked (memberships.tests.test_memberships.MembershipTests.test_issued_plan_and_service_changes_blocked) ... ok
+test_new_plan_version_does_not_change_old_rights (memberships.tests.test_memberships.MembershipTests.test_new_plan_version_does_not_change_old_rights) ... ok
+test_no_qualification_denied_by_real_booking_api (memberships.tests.test_memberships.MembershipTests.test_no_qualification_denied_by_real_booking_api) ... ok
+test_only_partial_class_coverage_rejected (memberships.tests.test_memberships.MembershipTests.test_only_partial_class_coverage_rejected) ... ok
+test_renewal_retains_history_and_is_idempotent (memberships.tests.test_memberships.MembershipTests.test_renewal_retains_history_and_is_idempotent) ... ok
+test_revocation_preserves_booking_and_allows_cancellation (memberships.tests.test_memberships.MembershipTests.test_revocation_preserves_booking_and_allows_cancellation) ... ok
+test_separate_records_cannot_be_stitched (memberships.tests.test_memberships.MembershipTests.test_separate_records_cannot_be_stitched) ... ok
+test_service_permissions_and_invalid_grants (memberships.tests.test_memberships.MembershipTests.test_service_permissions_and_invalid_grants) ... ok
+test_wrong_service_rejected (memberships.tests.test_memberships.MembershipTests.test_wrong_service_rejected) ... ok
+test_admin_can_manage_any_session (attendance.tests.test_attendance.AttendanceFlowTests.test_admin_can_manage_any_session) ... ok
+test_booking_of_other_session_rejected (attendance.tests.test_attendance.AttendanceFlowTests.test_booking_of_other_session_rejected) ... ok
+test_cancelled_booking_rejected (attendance.tests.test_attendance.AttendanceFlowTests.test_cancelled_booking_rejected) ... ok
+test_cancelled_session_rejected (attendance.tests.test_attendance.AttendanceFlowTests.test_cancelled_session_rejected) ... ok
+test_correction_requires_existing_record (attendance.tests.test_attendance.AttendanceFlowTests.test_correction_requires_existing_record) ... ok
+test_correction_updates_status_and_recorder (attendance.tests.test_attendance.AttendanceFlowTests.test_correction_updates_status_and_recorder) ... ok
+test_duplicate_submit_returns_same_record_single_row (attendance.tests.test_attendance.AttendanceFlowTests.test_duplicate_submit_returns_same_record_single_row) ... ok
+test_invalid_status_rejected (attendance.tests.test_attendance.AttendanceFlowTests.test_invalid_status_rejected) ... ok
+test_not_started_session_rejected (attendance.tests.test_attendance.AttendanceFlowTests.test_not_started_session_rejected) ... ok
+test_other_trainer_cannot_view_roster_or_record (attendance.tests.test_attendance.AttendanceFlowTests.test_other_trainer_cannot_view_roster_or_record) ... ok
+test_trainer_can_view_own_roster (attendance.tests.test_attendance.AttendanceFlowTests.test_trainer_can_view_own_roster) ... ok
+test_trainer_session_list_only_own (attendance.tests.test_attendance.AttendanceFlowTests.test_trainer_session_list_only_own) ... ok
+test_unrecorded_is_not_absent (attendance.tests.test_attendance.AttendanceFlowTests.test_unrecorded_is_not_absent) ... ok
+test_admin_can_create_qualification_and_availability (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_admin_can_create_qualification_and_availability) ... ok
+test_cancel_requires_reason_cascades_and_preserves_history (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_cancel_requires_reason_cascades_and_preserves_history) ... ok
+test_future_session_blocks_removing_trainer_qualification (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_future_session_blocks_removing_trainer_qualification) ... ok
+test_future_session_blocks_revocation_or_shortening_of_required_availability (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_future_session_blocks_revocation_or_shortening_of_required_availability) ... ok
+test_occupied_session_capacity_and_protected_fields (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_occupied_session_capacity_and_protected_fields) ... ok
+test_rejects_coach_and_room_conflicts_and_accepts_adjacent_session (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_rejects_coach_and_room_conflicts_and_accepts_adjacent_session) ... ok
+test_requires_qualification_and_full_availability_then_publishes (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_requires_qualification_and_full_availability_then_publishes) ... ok
+test_room_and_personal_capacity (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_room_and_personal_capacity) ... ok
+test_staff_without_model_permission_cannot_cancel (scheduling.tests.test_admin_scheduling.SchedulingAdminTests.test_staff_without_model_permission_cannot_cancel) ... ok
+test_eight_members_compete_for_two_seats (bookings.tests.test_booking.ConcurrencyTests.test_eight_members_compete_for_two_seats) ... ok
+test_one_member_cannot_book_two_simultaneous_sessions (bookings.tests.test_booking.ConcurrencyTests.test_one_member_cannot_book_two_simultaneous_sessions) ... ok
+test_repeated_concurrent_requests_have_one_booking (bookings.tests.test_booking.ConcurrencyTests.test_repeated_concurrent_requests_have_one_booking) ... ok
+test_booking_racing_revocation_follows_member_lock (memberships.tests.test_memberships.MembershipConcurrencyTests.test_booking_racing_revocation_follows_member_lock) ... ok
+test_cancellation_racing_with_booking_leaves_no_confirmed_booking (scheduling.tests.test_admin_scheduling.SchedulingConcurrencyTests.test_cancellation_racing_with_booking_leaves_no_confirmed_booking) ... ok
+test_capacity_reduction_racing_with_booking_never_exceeds_capacity (scheduling.tests.test_admin_scheduling.SchedulingConcurrencyTests.test_capacity_reduction_racing_with_booking_never_exceeds_capacity) ... ok
+
+----------------------------------------------------------------------
+Ran 73 tests in 10.426s
+
+OK
+Destroying test database for alias 'default' ('test_gym_f_tests')...
+
+ OK
+System check identified no issues (0 silenced).

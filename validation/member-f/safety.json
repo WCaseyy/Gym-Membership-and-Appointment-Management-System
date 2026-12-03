@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "case": "nonempty",
+      "exit_code": 1,
+      "refused": true
+    },
+    {
+      "case": "not_experiment",
+      "exit_code": 1,
+      "refused": true
+    }
+  ],
+  "before": {
+    "accounts_user": 5,
+    "bookings_booking": 1,
+    "scheduling_session": 28,
+    "memberships_membership": 2,
+    "attendance_attendance": 0
+  },
+  "after": {
+    "accounts_user": 5,
+    "bookings_booking": 1,
+    "scheduling_session": 28,
+    "memberships_membership": 2,
+    "attendance_attendance": 0
+  },
+  "unchanged": true
+}

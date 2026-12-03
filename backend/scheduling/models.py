@@ -2,6 +2,7 @@ from django.conf import settings
 from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import DateTimeRangeField, RangeOperators
 from django.core.exceptions import ValidationError
+from django.utils import timezone
 from django.db import models
 from django.db.models import F, Q, Func, Value
 
@@ -50,6 +51,8 @@ class Session(models.Model):
     ends_at = models.DateTimeField("结束时间")
     capacity = models.PositiveIntegerField("预约容量")
     status = models.CharField("状态", max_length=12, choices=Status.choices, default=Status.PUBLISHED)
+    cancel_reason = models.CharField("取消原因", max_length=240, blank=True)
+    cancelled_at = models.DateTimeField("场次取消时间", blank=True, null=True)
 
     class Meta:
         ordering = ["starts_at", "id"]
@@ -62,11 +65,13 @@ class Session(models.Model):
             models.CheckConstraint(condition=Q(status__in=["published", "cancelled"]), name="valid_session_status"),
             ExclusionConstraint(
                 name="no_trainer_overlap",
+                violation_error_message="教练在该时段已有场次。",
                 expressions=[("trainer", RangeOperators.EQUAL), (Func("starts_at", "ends_at", Value("[)"), function="TSTZRANGE", output_field=DateTimeRangeField()), RangeOperators.OVERLAPS)],
                 condition=Q(status="published"),
             ),
             ExclusionConstraint(
                 name="no_room_overlap",
+                violation_error_message="场地在该时段已有场次。",
                 expressions=[("room", RangeOperators.EQUAL), (Func("starts_at", "ends_at", Value("[)"), function="TSTZRANGE", output_field=DateTimeRangeField()), RangeOperators.OVERLAPS)],
                 condition=Q(status="published"),
             ),
@@ -91,4 +96,69 @@ class Session(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.service.name} · {self.starts_at:%Y-%m-%d %H:%M}"
+        return f"{self.service.name} · {timezone.template_localtime(self.starts_at):%Y-%m-%d %H:%M}"
+
+
+class TrainerQualification(models.Model):
+    trainer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
+        limit_choices_to={"role": "trainer"}, verbose_name="教练",
+    )
+    service = models.ForeignKey(Service, on_delete=models.PROTECT, verbose_name="服务")
+    is_active = models.BooleanField("有效", default=True)
+
+    class Meta:
+        verbose_name = verbose_name_plural = "教练授课资格"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["trainer", "service"], name="unique_trainer_service_qualification",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.trainer} · {self.service}"
+
+
+class TrainerAvailability(models.Model):
+    trainer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
+        limit_choices_to={"role": "trainer"}, verbose_name="教练",
+    )
+    starts_at = models.DateTimeField("可用开始时间")
+    ends_at = models.DateTimeField("可用结束时间")
+    is_active = models.BooleanField("有效", default=True)
+
+    class Meta:
+        verbose_name = verbose_name_plural = "教练可用时间"
+        ordering = ["starts_at", "pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(ends_at__gt=F("starts_at")), name="availability_positive_duration",
+            ),
+            models.UniqueConstraint(
+                fields=["trainer", "starts_at", "ends_at"], name="unique_trainer_availability_window",
+            ),
+        ]
+
+    def clean(self):
+        if self.starts_at and self.ends_at and self.ends_at <= self.starts_at:
+            raise ValidationError({"ends_at": "结束时间必须晚于开始时间。"})
+
+    def __str__(self):
+        return f"{self.trainer} · {timezone.template_localtime(self.starts_at):%Y-%m-%d %H:%M}"
+
+class RoomHours(models.Model):
+    room = models.OneToOneField(Room, on_delete=models.CASCADE, related_name="opening_hours", verbose_name="场地")
+    opens_at = models.TimeField("每日开放时间")
+    closes_at = models.TimeField("每日关闭时间")
+
+    class Meta:
+        verbose_name = "场地每日营业时间"
+        verbose_name_plural = verbose_name
+        constraints = [models.CheckConstraint(
+            condition=Q(closes_at__gt=F("opens_at")),
+            name="room_hours_positive", violation_error_message="关闭时间必须晚于开放时间。",
+        )]
+
+    def __str__(self):
+        return str(self.room)

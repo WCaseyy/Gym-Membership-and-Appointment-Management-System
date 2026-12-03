@@ -1,0 +1,44 @@
+name: Member F evaluation
+on:
+  push:
+    branches: [F]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  reproducibility:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: gym_f_ci
+          POSTGRES_USER: gym
+          POSTGRES_PASSWORD: gym-local-only
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gym -d gym_f_ci"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      DJANGO_DEBUG: 'True'
+      POSTGRES_DB: gym_f_ci
+      F_RESULTS_DIR: validation/member-f/ci-http
+      F_RUN_ID: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r backend/requirements.txt
+      - run: python backend/manage.py migrate --noinput
+      - run: python backend/manage.py check
+      - run: python backend/manage.py makemigrations --check --dry-run
+      - run: python backend/manage.py test bookings.tests memberships.tests attendance.tests scheduling.tests evaluation.tests --noinput
+      - name: Generate and benchmark 1000 synthetic bookings
+        run: python scripts/evaluate.py scale --database gym_f_ci_scale --size 1000 --output validation/member-f/ci
+      - name: Verify reporting acceptance criteria
+        run: python scripts/evaluate.py contracts --database gym_f_ci_contracts --output validation/member-f/ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: member-f-raw-evidence
+          path: validation/member-f

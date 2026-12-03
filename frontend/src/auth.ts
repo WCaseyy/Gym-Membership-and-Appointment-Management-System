@@ -3,6 +3,12 @@ import { api, ApiError, prepareCsrf, setCsrf } from './api'
 import type { User } from './types'
 
 export const auth = reactive<{ user: User | null }>({ user: null })
+export function landingPage() {
+  if (auth.user?.role === 'admin') return '/reports'
+  if (auth.user?.role === 'trainer') return '/coach/sessions'
+  return '/classes'
+}
+
 let initialized = false
 
 export async function initializeAuth() {

@@ -1,0 +1,4 @@
+Operations to perform:
+  Apply all migrations: accounts, admin, attendance, auth, bookings, contenttypes, memberships, scheduling, sessions
+Running migrations:
+  No migrations to apply.

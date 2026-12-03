@@ -1,0 +1,380 @@
+{
+  "database": "gym_f_scale_100000",
+  "postgresql": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 24,
+  "database_settings": [
+    [
+      "effective_cache_size",
+      "524288",
+      "8kB"
+    ],
+    [
+      "max_connections",
+      "30",
+      null
+    ],
+    [
+      "random_page_cost",
+      "4",
+      null
+    ],
+    [
+      "shared_buffers",
+      "2048",
+      "8kB"
+    ],
+    [
+      "work_mem",
+      "4096",
+      "kB"
+    ]
+  ],
+  "existing_indexes": [
+    [
+      "accounts_user_groups_group_id_bd11a704",
+      "CREATE INDEX accounts_user_groups_group_id_bd11a704 ON public.accounts_user_groups USING btree (group_id)"
+    ],
+    [
+      "accounts_user_groups_pkey",
+      "CREATE UNIQUE INDEX accounts_user_groups_pkey ON public.accounts_user_groups USING btree (id)"
+    ],
+    [
+      "accounts_user_groups_user_id_52b62117",
+      "CREATE INDEX accounts_user_groups_user_id_52b62117 ON public.accounts_user_groups USING btree (user_id)"
+    ],
+    [
+      "accounts_user_groups_user_id_group_id_59c0b32f_uniq",
+      "CREATE UNIQUE INDEX accounts_user_groups_user_id_group_id_59c0b32f_uniq ON public.accounts_user_groups USING btree (user_id, group_id)"
+    ],
+    [
+      "accounts_user_pkey",
+      "CREATE UNIQUE INDEX accounts_user_pkey ON public.accounts_user USING btree (id)"
+    ],
+    [
+      "accounts_user_user_permi_user_id_permission_id_2ab516c2_uniq",
+      "CREATE UNIQUE INDEX accounts_user_user_permi_user_id_permission_id_2ab516c2_uniq ON public.accounts_user_user_permissions USING btree (user_id, permission_id)"
+    ],
+    [
+      "accounts_user_user_permissions_permission_id_113bb443",
+      "CREATE INDEX accounts_user_user_permissions_permission_id_113bb443 ON public.accounts_user_user_permissions USING btree (permission_id)"
+    ],
+    [
+      "accounts_user_user_permissions_pkey",
+      "CREATE UNIQUE INDEX accounts_user_user_permissions_pkey ON public.accounts_user_user_permissions USING btree (id)"
+    ],
+    [
+      "accounts_user_user_permissions_user_id_e4f0a161",
+      "CREATE INDEX accounts_user_user_permissions_user_id_e4f0a161 ON public.accounts_user_user_permissions USING btree (user_id)"
+    ],
+    [
+      "accounts_user_username_6088629e_like",
+      "CREATE INDEX accounts_user_username_6088629e_like ON public.accounts_user USING btree (username varchar_pattern_ops)"
+    ],
+    [
+      "accounts_user_username_key",
+      "CREATE UNIQUE INDEX accounts_user_username_key ON public.accounts_user USING btree (username)"
+    ],
+    [
+      "attendance_attendance_booking_id_key",
+      "CREATE UNIQUE INDEX attendance_attendance_booking_id_key ON public.attendance_attendance USING btree (booking_id)"
+    ],
+    [
+      "attendance_attendance_corrected_by_id_ae9342e7",
+      "CREATE INDEX attendance_attendance_corrected_by_id_ae9342e7 ON public.attendance_attendance USING btree (corrected_by_id)"
+    ],
+    [
+      "attendance_attendance_operator_id_bd7a13a7",
+      "CREATE INDEX attendance_attendance_operator_id_bd7a13a7 ON public.attendance_attendance USING btree (operator_id)"
+    ],
+    [
+      "attendance_attendance_pkey",
+      "CREATE UNIQUE INDEX attendance_attendance_pkey ON public.attendance_attendance USING btree (id)"
+    ],
+    [
+      "auth_group_name_a6ea08ec_like",
+      "CREATE INDEX auth_group_name_a6ea08ec_like ON public.auth_group USING btree (name varchar_pattern_ops)"
+    ],
+    [
+      "auth_group_name_key",
+      "CREATE UNIQUE INDEX auth_group_name_key ON public.auth_group USING btree (name)"
+    ],
+    [
+      "auth_group_permissions_group_id_b120cbf9",
+      "CREATE INDEX auth_group_permissions_group_id_b120cbf9 ON public.auth_group_permissions USING btree (group_id)"
+    ],
+    [
+      "auth_group_permissions_group_id_permission_id_0cd325b0_uniq",
+      "CREATE UNIQUE INDEX auth_group_permissions_group_id_permission_id_0cd325b0_uniq ON public.auth_group_permissions USING btree (group_id, permission_id)"
+    ],
+    [
+      "auth_group_permissions_permission_id_84c5c92e",
+      "CREATE INDEX auth_group_permissions_permission_id_84c5c92e ON public.auth_group_permissions USING btree (permission_id)"
+    ],
+    [
+      "auth_group_permissions_pkey",
+      "CREATE UNIQUE INDEX auth_group_permissions_pkey ON public.auth_group_permissions USING btree (id)"
+    ],
+    [
+      "auth_group_pkey",
+      "CREATE UNIQUE INDEX auth_group_pkey ON public.auth_group USING btree (id)"
+    ],
+    [
+      "auth_permission_content_type_id_2f476e4b",
+      "CREATE INDEX auth_permission_content_type_id_2f476e4b ON public.auth_permission USING btree (content_type_id)"
+    ],
+    [
+      "auth_permission_content_type_id_codename_01ab375a_uniq",
+      "CREATE UNIQUE INDEX auth_permission_content_type_id_codename_01ab375a_uniq ON public.auth_permission USING btree (content_type_id, codename)"
+    ],
+    [
+      "auth_permission_pkey",
+      "CREATE UNIQUE INDEX auth_permission_pkey ON public.auth_permission USING btree (id)"
+    ],
+    [
+      "booking_member_created_idx",
+      "CREATE INDEX booking_member_created_idx ON public.bookings_booking USING btree (member_id, created_at DESC)"
+    ],
+    [
+      "bookings_booking_member_id_9836b412",
+      "CREATE INDEX bookings_booking_member_id_9836b412 ON public.bookings_booking USING btree (member_id)"
+    ],
+    [
+      "bookings_booking_pkey",
+      "CREATE UNIQUE INDEX bookings_booking_pkey ON public.bookings_booking USING btree (id)"
+    ],
+    [
+      "bookings_booking_previous_id_key",
+      "CREATE UNIQUE INDEX bookings_booking_previous_id_key ON public.bookings_booking USING btree (previous_id)"
+    ],
+    [
+      "bookings_booking_session_id_d9183978",
+      "CREATE INDEX bookings_booking_session_id_d9183978 ON public.bookings_booking USING btree (session_id)"
+    ],
+    [
+      "django_admin_log_content_type_id_c4bce8eb",
+      "CREATE INDEX django_admin_log_content_type_id_c4bce8eb ON public.django_admin_log USING btree (content_type_id)"
+    ],
+    [
+      "django_admin_log_pkey",
+      "CREATE UNIQUE INDEX django_admin_log_pkey ON public.django_admin_log USING btree (id)"
+    ],
+    [
+      "django_admin_log_user_id_c564eba6",
+      "CREATE INDEX django_admin_log_user_id_c564eba6 ON public.django_admin_log USING btree (user_id)"
+    ],
+    [
+      "django_content_type_app_label_model_76bd3d3b_uniq",
+      "CREATE UNIQUE INDEX django_content_type_app_label_model_76bd3d3b_uniq ON public.django_content_type USING btree (app_label, model)"
+    ],
+    [
+      "django_content_type_pkey",
+      "CREATE UNIQUE INDEX django_content_type_pkey ON public.django_content_type USING btree (id)"
+    ],
+    [
+      "django_migrations_pkey",
+      "CREATE UNIQUE INDEX django_migrations_pkey ON public.django_migrations USING btree (id)"
+    ],
+    [
+      "django_session_expire_date_a5c62663",
+      "CREATE INDEX django_session_expire_date_a5c62663 ON public.django_session USING btree (expire_date)"
+    ],
+    [
+      "django_session_pkey",
+      "CREATE UNIQUE INDEX django_session_pkey ON public.django_session USING btree (session_key)"
+    ],
+    [
+      "django_session_session_key_c0390e0f_like",
+      "CREATE INDEX django_session_session_key_c0390e0f_like ON public.django_session USING btree (session_key varchar_pattern_ops)"
+    ],
+    [
+      "membership_lookup_idx",
+      "CREATE INDEX membership_lookup_idx ON public.memberships_membership USING btree (member_id, status, ends_at)"
+    ],
+    [
+      "memberships_membership_created_by_id_098854cb",
+      "CREATE INDEX memberships_membership_created_by_id_098854cb ON public.memberships_membership USING btree (created_by_id)"
+    ],
+    [
+      "memberships_membership_member_id_e815193d",
+      "CREATE INDEX memberships_membership_member_id_e815193d ON public.memberships_membership USING btree (member_id)"
+    ],
+    [
+      "memberships_membership_pkey",
+      "CREATE UNIQUE INDEX memberships_membership_pkey ON public.memberships_membership USING btree (id)"
+    ],
+    [
+      "memberships_membership_plan_id_a999e2c0",
+      "CREATE INDEX memberships_membership_plan_id_a999e2c0 ON public.memberships_membership USING btree (plan_id)"
+    ],
+    [
+      "memberships_membership_renewed_from_id_key",
+      "CREATE UNIQUE INDEX memberships_membership_renewed_from_id_key ON public.memberships_membership USING btree (renewed_from_id)"
+    ],
+    [
+      "memberships_membership_revoked_by_id_864c9033",
+      "CREATE INDEX memberships_membership_revoked_by_id_864c9033 ON public.memberships_membership USING btree (revoked_by_id)"
+    ],
+    [
+      "memberships_membershipplan_name_6ae5f86d_like",
+      "CREATE INDEX memberships_membershipplan_name_6ae5f86d_like ON public.memberships_membershipplan USING btree (name varchar_pattern_ops)"
+    ],
+    [
+      "memberships_membershipplan_name_key",
+      "CREATE UNIQUE INDEX memberships_membershipplan_name_key ON public.memberships_membershipplan USING btree (name)"
+    ],
+    [
+      "memberships_membershipplan_pkey",
+      "CREATE UNIQUE INDEX memberships_membershipplan_pkey ON public.memberships_membershipplan USING btree (id)"
+    ],
+    [
+      "memberships_planservice_pkey",
+      "CREATE UNIQUE INDEX memberships_planservice_pkey ON public.memberships_planservice USING btree (id)"
+    ],
+    [
+      "memberships_planservice_plan_id_9007988a",
+      "CREATE INDEX memberships_planservice_plan_id_9007988a ON public.memberships_planservice USING btree (plan_id)"
+    ],
+    [
+      "memberships_planservice_service_id_1eab4294",
+      "CREATE INDEX memberships_planservice_service_id_1eab4294 ON public.memberships_planservice USING btree (service_id)"
+    ],
+    [
+      "no_room_overlap",
+      "CREATE INDEX no_room_overlap ON public.scheduling_session USING gist (room_id, tstzrange(starts_at, ends_at, '[)'::text)) WHERE ((status)::text = 'published'::text)"
+    ],
+    [
+      "no_trainer_overlap",
+      "CREATE INDEX no_trainer_overlap ON public.scheduling_session USING gist (trainer_id, tstzrange(starts_at, ends_at, '[)'::text)) WHERE ((status)::text = 'published'::text)"
+    ],
+    [
+      "one_active_booking_per_member_session",
+      "CREATE UNIQUE INDEX one_active_booking_per_member_session ON public.bookings_booking USING btree (member_id, session_id) WHERE ((status)::text = 'confirmed'::text)"
+    ],
+    [
+      "scheduling_room_name_5b23e209_like",
+      "CREATE INDEX scheduling_room_name_5b23e209_like ON public.scheduling_room USING btree (name varchar_pattern_ops)"
+    ],
+    [
+      "scheduling_room_name_key",
+      "CREATE UNIQUE INDEX scheduling_room_name_key ON public.scheduling_room USING btree (name)"
+    ],
+    [
+      "scheduling_room_pkey",
+      "CREATE UNIQUE INDEX scheduling_room_pkey ON public.scheduling_room USING btree (id)"
+    ],
+    [
+      "scheduling_service_name_f44cbe9b_like",
+      "CREATE INDEX scheduling_service_name_f44cbe9b_like ON public.scheduling_service USING btree (name varchar_pattern_ops)"
+    ],
+    [
+      "scheduling_service_name_key",
+      "CREATE UNIQUE INDEX scheduling_service_name_key ON public.scheduling_service USING btree (name)"
+    ],
+    [
+      "scheduling_service_pkey",
+      "CREATE UNIQUE INDEX scheduling_service_pkey ON public.scheduling_service USING btree (id)"
+    ],
+    [
+      "scheduling_session_pkey",
+      "CREATE UNIQUE INDEX scheduling_session_pkey ON public.scheduling_session USING btree (id)"
+    ],
+    [
+      "scheduling_session_room_id_61851eee",
+      "CREATE INDEX scheduling_session_room_id_61851eee ON public.scheduling_session USING btree (room_id)"
+    ],
+    [
+      "scheduling_session_service_id_9d60980a",
+      "CREATE INDEX scheduling_session_service_id_9d60980a ON public.scheduling_session USING btree (service_id)"
+    ],
+    [
+      "scheduling_session_trainer_id_e6a2430d",
+      "CREATE INDEX scheduling_session_trainer_id_e6a2430d ON public.scheduling_session USING btree (trainer_id)"
+    ],
+    [
+      "scheduling_traineravailability_pkey",
+      "CREATE UNIQUE INDEX scheduling_traineravailability_pkey ON public.scheduling_traineravailability USING btree (id)"
+    ],
+    [
+      "scheduling_traineravailability_trainer_id_c2756498",
+      "CREATE INDEX scheduling_traineravailability_trainer_id_c2756498 ON public.scheduling_traineravailability USING btree (trainer_id)"
+    ],
+    [
+      "scheduling_trainerqualification_pkey",
+      "CREATE UNIQUE INDEX scheduling_trainerqualification_pkey ON public.scheduling_trainerqualification USING btree (id)"
+    ],
+    [
+      "scheduling_trainerqualification_service_id_cbc692f9",
+      "CREATE INDEX scheduling_trainerqualification_service_id_cbc692f9 ON public.scheduling_trainerqualification USING btree (service_id)"
+    ],
+    [
+      "scheduling_trainerqualification_trainer_id_3966d0c0",
+      "CREATE INDEX scheduling_trainerqualification_trainer_id_3966d0c0 ON public.scheduling_trainerqualification USING btree (trainer_id)"
+    ],
+    [
+      "session_status_start_idx",
+      "CREATE INDEX session_status_start_idx ON public.scheduling_session USING btree (status, starts_at)"
+    ],
+    [
+      "unique_plan_service",
+      "CREATE UNIQUE INDEX unique_plan_service ON public.memberships_planservice USING btree (plan_id, service_id)"
+    ],
+    [
+      "unique_trainer_availability_window",
+      "CREATE UNIQUE INDEX unique_trainer_availability_window ON public.scheduling_traineravailability USING btree (trainer_id, starts_at, ends_at)"
+    ],
+    [
+      "unique_trainer_service_qualification",
+      "CREATE UNIQUE INDEX unique_trainer_service_qualification ON public.scheduling_trainerqualification USING btree (trainer_id, service_id)"
+    ]
+  ],
+  "query_window": [
+    "2024-11-24T22:15:00+00:00",
+    "2024-12-01T22:15:00+00:00"
+  ],
+  "sql": {
+    "session_report": "SELECT s.id, s.starts_at, srv.name, r.name,\n      count(b.id) FILTER (WHERE b.status='confirmed') AS expected_count,\n      count(b.id) FILTER (WHERE b.status='cancelled') AS cancelled_count\n      FROM scheduling_session s JOIN scheduling_service srv ON srv.id=s.service_id\n      JOIN scheduling_room r ON r.id=s.room_id\n      LEFT JOIN bookings_booking b ON b.session_id=s.id\n      WHERE s.starts_at >= %s AND s.starts_at < %s\n      GROUP BY s.id,s.starts_at,srv.name,r.name ORDER BY s.starts_at,s.id",
+    "empty_sessions": "SELECT s.id,s.starts_at,srv.name,s.status\n      FROM scheduling_session s JOIN scheduling_service srv ON srv.id=s.service_id\n      WHERE s.starts_at >= %s AND s.starts_at < %s AND NOT EXISTS\n      (SELECT 1 FROM bookings_booking b WHERE b.session_id=s.id)\n      ORDER BY s.starts_at,s.id"
+  },
+  "candidate_ddl": [
+    "CREATE INDEX f_eval_session_start_idx ON scheduling_session (starts_at,id)",
+    "CREATE INDEX f_eval_booking_status_idx ON bookings_booking (session_id,status)"
+  ],
+  "method": "ABBA; 2 warmups per batch; EXPLAIN ANALYZE BUFFERS; execution time excludes DDL",
+  "cache": "warm-cache, no cache flush or cold-start claim",
+  "repeats_per_batch": 5,
+  "candidate_indexes_persisted": false,
+  "summary": [
+    {
+      "query": "session_report",
+      "existing_median_ms": 0.853,
+      "candidate_median_ms": 0.6245,
+      "ratio_existing_over_candidate": 1.3658927141713368,
+      "min_ms": {
+        "existing_indexes": 0.837,
+        "candidate_indexes": 0.604
+      },
+      "max_ms": {
+        "existing_indexes": 0.911,
+        "candidate_indexes": 0.643
+      },
+      "samples_per_variant": 10
+    },
+    {
+      "query": "empty_sessions",
+      "existing_median_ms": 0.466,
+      "candidate_median_ms": 0.223,
+      "ratio_existing_over_candidate": 2.089686098654709,
+      "min_ms": {
+        "existing_indexes": 0.46,
+        "candidate_indexes": 0.216
+      },
+      "max_ms": {
+        "existing_indexes": 0.605,
+        "candidate_indexes": 0.25
+      },
+      "samples_per_variant": 10
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "base_repository": "WCaseyy/Gym-Membership-and-Appointment-Management-System",
+  "base_commit": "b6f02cd5423ca416c81290252cbdf398e226323e",
+  "B_zip_sha256": "001d2cf33d1fceb25bc7c2eabdd7f1aab063ed15bd9074cbc1bc21ac233e83be",
+  "C_zip_sha256": "0ff15e279bb6a2c338ab96f8bdf09700db8a5a02c5d07d5e087fddc05d9ea673",
+  "authority": "B/C implementations from user-provided archives; C includes A rescheduling and D attendance; E from pinned main",
+  "F_contribution": "System validation, deterministic data, HTTP concurrency, performance, evidence and reproduction; minimal shared-entry integration and fixture updates",
+  "validation_date": "2026-12-01"
+}

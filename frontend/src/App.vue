@@ -1,6 +1,6 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { auth, signOut } from './auth'
 import { errorMessage } from './api'
@@ -13,6 +13,15 @@ const role = computed(
   () => ({ member: '会员', trainer: '教练', admin: '管理员' })[auth.user?.role ?? 'member'],
 )
 const publicPage = computed(() => route.path === '/' || route.path === '/login')
+const breadcrumb = computed(() => {
+  if (route.path === '/memberships') return '我的会员资格'
+  if (route.path === '/reports') return '运营报表'
+  if (route.path === '/profile') return '个人设置'
+  if (route.path === '/bookings') return '我的预约'
+  if (route.path === '/coach/sessions') return '教练工作台'
+  if (route.path.startsWith('/coach/sessions/')) return '预约名单'
+  return '探索课程'
+})
 async function logout() {
   try {
     await signOut()
@@ -44,13 +53,23 @@ async function logout() {
           探索课程
           <AppIcon name="diagonal" class="nav-arrow" :size="16" />
         </RouterLink>
-        <RouterLink to="/bookings" class="nav-link">
+        <RouterLink v-if="auth.user?.role === 'member'" to="/bookings" class="nav-link">
           <AppIcon name="calendar" />
           我的预约
         </RouterLink>
-        <RouterLink to="/reports" class="nav-link">
+        <RouterLink
+          v-if="auth.user?.role === 'trainer' || auth.user?.role === 'admin'"
+          to="/coach/sessions"
+          class="nav-link"
+        >
           <AppIcon name="grid" />
-          统计报表
+          教练工作台
+        </RouterLink>
+        <RouterLink v-if="auth.user?.role === 'member'" to="/memberships" class="nav-link">
+          <AppIcon name="user" />我的会员资格
+        </RouterLink>
+        <RouterLink v-if="auth.user?.role === 'admin'" to="/reports" class="nav-link">
+          <AppIcon name="grid" />运营报表
         </RouterLink>
         <a
           v-if="auth.user?.is_staff"
@@ -64,21 +83,16 @@ async function logout() {
           <AppIcon name="diagonal" :size="16" />
         </a>
       </nav>
-      <div class="sidebar-note">
-        <span class="note-asterisk" aria-hidden="true">✦</span>
-        <strong>
-          为自己，
-          <br />
-          留一节课的时间。
-        </strong>
-        <span>YOUR TIME. YOUR PACE.</span>
-      </div>
       <div class="profile">
-        <div class="avatar">{{ name.slice(0, 1) }}</div>
+        <component :is="auth.user?.role === 'member' ? RouterLink : 'div'"
+          v-bind="auth.user?.role === 'member' ? { to: '/profile', title: '个人设置', 'aria-label': '个人设置' } : {}"
+          class="profile-identity">
+          <div class="avatar">{{ name.slice(0, 1) }}</div>
         <div class="profile-name">
           <strong>{{ name }}</strong>
           <small>{{ role }}</small>
         </div>
+        </component>
         <button class="logout" @click="logout" aria-label="退出登录" title="退出登录">
           <AppIcon name="logout" :size="18" />
         </button>
@@ -89,15 +103,7 @@ async function logout() {
         <span>
           训练空间
           <span class="breadcrumb-divider">/</span>
-          <strong>
-            {{
-              route.path === '/bookings'
-                ? '我的预约'
-                : route.path === '/reports'
-                  ? '统计报表'
-                  : '探索课程'
-            }}
-          </strong>
+          <strong>{{ breadcrumb }}</strong>
         </span>
         <RouterLink to="/" class="topbar-home">
           原力首页

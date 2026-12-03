@@ -1,0 +1,7 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} · 原力健身管理后台{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">原力健身 · 管理后台</a></div>{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'scheduling/admin.css' %}">
+{% endblock %}

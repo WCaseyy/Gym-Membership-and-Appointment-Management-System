@@ -64,7 +64,7 @@ const programs = [
           </p>
           <div class="hero-actions">
             <RouterLink :to="auth.user ? '/classes' : '/login'" class="button button-dark">
-              开始我的训练
+              进入训练空间
               <AppIcon name="diagonal" />
             </RouterLink>
             <a href="#programs" class="text-link">
@@ -84,20 +84,14 @@ const programs = [
           <MotionArt />
         </div>
       </section>
-      <div class="principle-strip">
-        <span>少一点犹豫，多一点行动。</span>
-        <strong>
-          MAKE ROOM FOR MOVEMENT
-          <AppIcon name="diagonal" />
-        </strong>
-      </div>
+
       <section id="programs" class="programs-section">
         <div class="section-top">
           <div>
-            <span class="eyebrow">01 / 找到你的训练</span>
+            <span class="eyebrow">训练方式</span>
             <h2>今天，想怎么动？</h2>
           </div>
-          <p class="muted">从喜欢的方式开始。</p>
+
         </div>
         <div class="program-grid">
           <RouterLink

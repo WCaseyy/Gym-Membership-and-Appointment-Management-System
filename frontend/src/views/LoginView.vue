@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { signIn } from '../auth'
+import { landingPage, signIn } from '../auth'
 import { errorMessage } from '../api'
 import MotionArt from '../components/MotionArt.vue'
 import AppIcon from '../components/AppIcon.vue'
@@ -21,7 +21,7 @@ async function submit() {
   busy.value = true
   try {
     await signIn(username.value.trim(), password.value)
-    await router.push('/classes')
+    await router.push(landingPage())
   } catch (e) {
     error.value = errorMessage(e)
   } finally {
@@ -61,9 +61,9 @@ async function submit() {
         返回首页
       </RouterLink>
       <div class="login-form-wrap">
-        <span class="eyebrow">LET’S GET MOVING</span>
+
         <h2>欢迎回来</h2>
-        <p class="muted">登录原力，安排你的下一次训练。</p>
+        <p class="muted">使用会员、教练或管理员账号登录。</p>
         <form @submit.prevent="submit" class="login-form">
           <label for="username">用户名</label>
           <el-input

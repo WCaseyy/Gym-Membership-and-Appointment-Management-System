@@ -169,3 +169,38 @@ GROUP BY
     r.name,
     s.capacity,
     s.status;
+-- 6. 场地使用率复核。两端日期均包含，营业时间按上海当地时间计算。
+-- 先按天截取场次，再按营业时段截取；每天的分母只计算一次。
+WITH params AS (
+    SELECT (now() AT TIME ZONE 'Asia/Shanghai')::date AS first_day,
+           (now() AT TIME ZONE 'Asia/Shanghai')::date + 7 AS last_day
+), room_days AS (
+    SELECT r.id, r.name, p.first_day + n AS day, h.opens_at, h.closes_at
+    FROM scheduling_room r
+    LEFT JOIN scheduling_roomhours h ON h.room_id = r.id
+    CROSS JOIN params p
+    CROSS JOIN LATERAL generate_series(0, p.last_day - p.first_day) n
+), windows AS (
+    SELECT *, day::timestamp AT TIME ZONE 'Asia/Shanghai' AS day_start,
+           (day + 1)::timestamp AT TIME ZONE 'Asia/Shanghai' AS day_end,
+           (day + opens_at) AT TIME ZONE 'Asia/Shanghai' AS open_start,
+           (day + closes_at) AT TIME ZONE 'Asia/Shanghai' AS open_end
+    FROM room_days
+), daily AS (
+    SELECT w.*, COALESCE(u.scheduled, 0) AS scheduled, COALESCE(u.in_hours, 0) AS in_hours
+    FROM windows w
+    CROSS JOIN LATERAL (
+        SELECT SUM(EXTRACT(epoch FROM least(s.ends_at, w.day_end) -
+                                      greatest(s.starts_at, w.day_start))) AS scheduled,
+               SUM(greatest(0, EXTRACT(epoch FROM least(s.ends_at, w.open_end) -
+                                                  greatest(s.starts_at, w.open_start))))
+                   FILTER (WHERE w.open_start IS NOT NULL) AS in_hours
+        FROM scheduling_session s
+        WHERE s.room_id = w.id AND s.status = 'published'
+          AND s.starts_at < w.day_end AND s.ends_at > w.day_start
+    ) u
+)
+SELECT id, name, round(sum(scheduled) / 3600, 2) AS scheduled_hours,
+       round(sum(EXTRACT(epoch FROM open_end - open_start)) / 3600, 2) AS available_hours,
+       round(sum(in_hours) / nullif(sum(EXTRACT(epoch FROM open_end - open_start)), 0), 4) AS utilization
+FROM daily GROUP BY id, name ORDER BY name;

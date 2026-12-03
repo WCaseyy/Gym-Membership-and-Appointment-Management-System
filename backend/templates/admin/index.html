@@ -1,0 +1,42 @@
+{% extends "admin/index.html" %}
+{% load gym_dashboard static %}
+{% block extrahead %}{{ block.super }}<script defer src="{% static 'scheduling/dashboard.js' %}"></script>{% endblock %}
+{% block content_title %}
+<header class="workbench-heading">
+  <div class="workbench-title">
+    <time datetime="{% now 'Y-m-d' %}">{% now "Y年n月j日" %} · {% now "l" %}</time>
+    <h1>{{ title }}</h1>
+  </div>
+  <div class="workbench-actions">
+    {% if perms.scheduling.add_session %}<a href="{% url 'admin:scheduling_session_add' %}">新增课程场次</a>{% endif %}
+    {% if request.user.is_superuser or request.user.role == "admin" %}<a href="{% url 'admin:memberships_membership_add' %}">开通会员资格</a>{% endif %}
+  </div>
+</header>
+{% endblock %}
+{% block content %}
+{% admin_worklists request as worklists %}
+{% if worklists %}
+<nav class="admin-shortcuts" aria-label="运营概览">
+  {% for card in worklists %}
+  <a href="{{ card.url }}"><span>{{ card.label }}</span><strong>{{ card.count }} <small>{{ card.unit }}</small></strong><i aria-hidden="true">↗</i></a>
+  {% endfor %}
+</nav>
+{% endif %}
+<div id="content-main" class="admin-directory">
+  <div class="directory-heading">
+    <h2>管理目录</h2>
+    <input type="search" hidden id="directory-search" placeholder="查找管理功能" aria-label="查找管理功能" autocomplete="off">
+  </div>
+  {% for app in app_list %}
+  <section class="module directory-group">
+    <h2><a href="{{ app.app_url }}">{% if app.app_label == 'accounts' %}用户账户{% elif app.app_label == 'auth' %}用户权限{% elif app.app_label == 'memberships' %}会员与套餐{% elif app.app_label == 'scheduling' %}课程与场地{% elif app.app_label == 'attendance' %}出勤登记{% elif app.app_label == 'bookings' %}课程预约{% else %}{{ app.name }}{% endif %}</a></h2>
+    <ul>{% for model in app.models %}
+      <li>{% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}{{ model.name }}{% endif %}
+      {% if model.add_url %}<a class="model-add" href="{{ model.add_url }}" aria-label="添加{{ model.name }}">添加</a>{% endif %}</li>
+    {% endfor %}</ul>
+  </section>
+  {% empty %}<p>当前账户没有可管理的模块。</p>{% endfor %}
+  <p id="directory-empty" role="status" hidden>没有匹配的功能，请尝试其他关键词。</p>
+</div>
+{% endblock %}
+
